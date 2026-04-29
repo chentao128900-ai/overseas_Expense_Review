@@ -1,0 +1,3078 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: workflow
+  name: 出国经费审核_OA使用版
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: langgenius/openai_api_compatible:0.0.13@44f3e051a16838a71577dd3d9a2efaa5e2df53447ffe0a226937b7a27276d60b
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: langgenius/huggingface_tei:0.1.1@16f8d5f2fb63e2c78f24c84a255fbfa6a40eab3f984d9b780867f9ea01d01e42
+kind: app
+version: 0.3.1
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 50
+        file_size_limit: 150
+        image_file_size_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10000
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1769682154993-source-1769682208641-target
+      source: '1769682154993'
+      sourceHandle: source
+      target: '1769682208641'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: llm
+      id: 1769682266808-source-1769682309378-target
+      selected: false
+      source: '1769682266808'
+      sourceHandle: source
+      target: '1769682309378'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: llm
+      id: 1769682262498-source-1769682309378-target
+      selected: false
+      source: '1769682262498'
+      sourceHandle: source
+      target: '1769682309378'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: llm
+      id: 1769682309378-source-1769682356950-target
+      selected: false
+      source: '1769682309378'
+      sourceHandle: source
+      target: '1769682356950'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: end
+      id: 1769682356950-source-1769682371032-target
+      selected: false
+      source: '1769682356950'
+      sourceHandle: source
+      target: '1769682371032'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: http-request
+      id: 1769827227191-source-1769827220952-target
+      selected: false
+      source: '1769827227191'
+      sourceHandle: source
+      target: '1769827220952'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: http-request
+        targetType: code
+      id: 1769827220952-source-1769827233342-target
+      selected: false
+      source: '1769827220952'
+      sourceHandle: source
+      target: '1769827233342'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: llm
+      id: 1770686793071-source-1769682309378-target
+      selected: false
+      source: '1770686793071'
+      sourceHandle: source
+      target: '1769682309378'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: iteration
+      id: 1769682237267-source-1772534171649-target
+      selected: false
+      source: '1769682237267'
+      sourceHandle: source
+      target: '1772534171649'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: iteration
+      id: 1769682237267--1772534178167-target
+      selected: false
+      source: '1769682237267'
+      sourceHandle: source
+      target: '1772534178167'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: iteration
+      id: 1769682237267--1772534184243-target
+      source: '1769682237267'
+      sourceHandle: source
+      target: '1772534184243'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1772534171649'
+        sourceType: iteration-start
+        targetType: knowledge-retrieval
+      id: 1772534171649start-source-1772534208296-target
+      selected: false
+      source: 1772534171649start
+      sourceHandle: source
+      target: '1772534208296'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1772534178167'
+        sourceType: iteration-start
+        targetType: knowledge-retrieval
+      id: 1772534178167start-source-1772534209913-target
+      selected: false
+      source: 1772534178167start
+      sourceHandle: source
+      target: '1772534209913'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1772534184243'
+        sourceType: iteration-start
+        targetType: knowledge-retrieval
+      id: 1772534184243start-source-1772534212719-target
+      source: 1772534184243start
+      sourceHandle: source
+      target: '1772534212719'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: iteration
+        targetType: code
+      id: 1772534178167-source-1772534300252-target
+      source: '1772534178167'
+      sourceHandle: source
+      target: '1772534300252'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: iteration
+        targetType: code
+      id: 1772534171649-source-1772534300252-target
+      source: '1772534171649'
+      sourceHandle: source
+      target: '1772534300252'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: iteration
+        targetType: code
+      id: 1772534184243-source-1772534300252-target
+      source: '1772534184243'
+      sourceHandle: source
+      target: '1772534300252'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: llm
+      id: 1769682309378--1773821207940-target
+      selected: false
+      source: '1769682309378'
+      sourceHandle: source
+      target: '1773821207940'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: end
+      id: 1773821207940-source-1769682371032-target
+      selected: false
+      source: '1773821207940'
+      sourceHandle: source
+      target: '1769682371032'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: if-else
+      id: 1769680105510-source-1774253442104-target
+      selected: false
+      source: '1769680105510'
+      sourceHandle: source
+      target: '1774253442104'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: code
+      id: 1774253442104-false-1769827227191-target
+      selected: false
+      source: '1774253442104'
+      sourceHandle: 'false'
+      target: '1769827227191'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: code
+      id: 1772534300252-source-1774314904211-target
+      source: '1772534300252'
+      sourceHandle: source
+      target: '1774314904211'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 1774314904211-source-1769682262498-target
+      selected: false
+      source: '1774314904211'
+      sourceHandle: source
+      target: '1769682262498'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 1774314904211-source-1770686793071-target
+      source: '1774314904211'
+      sourceHandle: source
+      target: '1770686793071'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: code
+      id: 1774253442104-true-17743447220020-target
+      selected: false
+      source: '1774253442104'
+      sourceHandle: 'true'
+      target: '17743447220020'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: code
+      id: 1774314904211-source-1774428892786-target
+      source: '1774314904211'
+      sourceHandle: source
+      target: '1774428892786'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 1774428892786-source-1769682266808-target
+      source: '1774428892786'
+      sourceHandle: source
+      target: '1769682266808'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: code
+      id: 1769682208641--1774949399622-target
+      source: '1769682208641'
+      sourceHandle: source
+      target: '1774949399622'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: code
+      id: 1774949399622-source-1769682237267-target
+      source: '1774949399622'
+      sourceHandle: source
+      target: '1769682237267'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: code
+      id: 1769827233342-source-1774951810430-target
+      source: '1769827233342'
+      sourceHandle: source
+      target: '1774951810430'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: variable-aggregator
+      id: 1774951810430-source-1774253970319-target
+      source: '1774951810430'
+      sourceHandle: source
+      target: '1774253970319'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: code
+      id: 17743447220020-source-17751820597140-target
+      source: '17743447220020'
+      sourceHandle: source
+      target: '17751820597140'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: variable-aggregator
+      id: 17751820597140-source-1774253970319-target
+      source: '17751820597140'
+      sourceHandle: source
+      target: '1774253970319'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: code
+      id: 1769682237267--1775801742124-target
+      source: '1769682237267'
+      sourceHandle: source
+      target: '1775801742124'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: code
+      id: 1775801742124-source-1772534300252-target
+      source: '1775801742124'
+      sourceHandle: source
+      target: '1772534300252'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: variable-aggregator
+        targetType: llm
+      id: 1774253970319-source-1769682154993-target
+      source: '1774253970319'
+      sourceHandle: source
+      target: '1769682154993'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: variable-aggregator
+        targetType: llm
+      id: 1774253970319--1776328719483-target
+      source: '1774253970319'
+      sourceHandle: source
+      target: '1776328719483'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1776328719483-source-1776683721017-target
+      source: '1776328719483'
+      sourceHandle: source
+      target: '1776683721017'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: code
+      id: 1776683721017-source-1774949399622-target
+      source: '1776683721017'
+      sourceHandle: source
+      target: '1774949399622'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: variable-aggregator
+        targetType: llm
+      id: 1774253970319--1776760419699-target
+      source: '1774253970319'
+      sourceHandle: source
+      target: '1776760419699'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: variable-aggregator
+        targetType: llm
+      id: 1774253970319--1776760423378-target
+      source: '1774253970319'
+      sourceHandle: source
+      target: '1776760423378'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1776760419699-source-1769682208641-target
+      source: '1776760419699'
+      sourceHandle: source
+      target: '1769682208641'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1776760423378-source-1769682208641-target
+      source: '1776760423378'
+      sourceHandle: source
+      target: '1769682208641'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: 开始
+        type: start
+        variables:
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - image
+          - document
+          allowed_file_upload_methods:
+          - local_file
+          - remote_url
+          label: file
+          max_length: null
+          options: []
+          required: false
+          type: file
+          variable: file
+        - label: ocr_content
+          max_length: null
+          options: []
+          required: false
+          type: text-input
+          variable: ocr_content
+      height: 115
+      id: '1769680105510'
+      position:
+        x: 211.42857142857144
+        y: 266.57142857142856
+      positionAbsolute:
+        x: 211.42857142857144
+        y: 266.57142857142856
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0
+          mode: chat
+          name: Qwen3-235B
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: 57269c46-593f-4fd3-87d3-a9e632e7b698
+          role: system
+          text: "# Role你是一位资深的信息提取专家。\n请阅读后续输入的【出访申请文本】，严格按照下方的 JSON Schema 提取数据。\n\
+            \n\n## 核心指令（必须严格遵守）：\n1. **替换而非保留**：下方的 JSON Template 中，Key 是字段名，**Value\
+            \ 是对该字段的描述和要求**。请用提取到的**真实数据**覆盖这些描述文字。\n2. **纯净输出**：输出的 JSON 中**不要**包含任何描述性文字、注释或额外字段。\n\
+            3. **计算字段强制置空**：看到 Value 标记为 `EMPTY_STRING` 或要求“置空”的字段，**必须**输出空字符串 `\"\
+            \"`，**绝对禁止**进行任何数学计算。\n4. **数据类型**：\n    - 标记为 `Float/Integer` 的，请输出数字类型（不带引号）。\n\
+            \    - 标记为 `String` 的，输出字符串。\n    - 未找到数据的，Float/Integer 填 `0`，String\
+            \ 填 `\"\"`。\n5. **完整性与动态扩展（最重要）**：\n    - 你**必须穷尽提取文本中出现的所有**人员、行程、单位、费用行等信息。\n\
+            \    - 所有列表字段（personnel_list、travel_route_list、annual_budget_list、expense_details_list、budget_adjustment_list、involved_units、expense_rows\
+            \ 等）**必须根据文本实际数量动态扩展**。\n    - **绝对不要遗漏任何一项**，必须逐一遍历文本和表格中的所有相关实体。\n\n\
+            ## 目标 JSON Template：\nschema_structure = {\n        \"exchange_rat\":[\n\
+            \            {\n                \"foreign_currency\":\"string | 示例:美元\"\
+            ,\n                \"today_rata\":\"Float | 当日汇率\",\n                \"\
+            fixed_rata\":\"Float | 申请汇率\",\n                \"diffrence_rata\":\"\
+            string | 浮动的百分比；示例 7.5-6.9=0.6 -> 0.6/6.9=0.086,使用百分比输出8.6%\",\n     \
+            \           \"rata_excess\":\"string | 汇率合规性;浮动的百分比 > 5%->汇率超标，否则汇率合规\"\
+            \n            }\n        ],\n        \"personnel_list\": [\n         \
+            \   {\n                \"name\": \"String | 姓名\",\n                \"\
+            unit\": \"String | 单位全称\",\n                \"job_title\": \"String |\
+            \ 职务\"\n            }\n        ],\n        \"_route_reasoning\":\"string|在此处输出行程信息前按照**行程推理规则**进行推演。\"\
+            ,\n        \"travel_route_list\": [\n            {\n                \"\
+            sequence\": \"Integer | 序号\",\n                \"country_region\": \"\
+            String | 国家或地区\",\n                \"city\": \"String | 每个城市\",\n    \
+            \            \"stay_days\": \"Integer | 每个城市停留天数\",\n            }\n \
+            \       ]\n    }\n\n# 汇率表\n1.从材料首页正文（xx月xx日1外汇=xx元人民币，考虑到汇率变动，此处按照1外汇=xx元人民币）中提取，如果当日汇率时，两汇率使用同一数值。\n\
+            2.如果团组预算分解表存在其他汇率同样提取。\n3.浮动的百分比 > 5%->汇率超标，浮动百分比 <= 5% ->汇率合规\n3.多个汇率存在都要提取，扩展表格展示，每行一个汇率\n\
+            \n## 人员信息表\n1.仅提取本次出国人员，遇到全国出国名单跳过\n\n## 行程表推理规则（严格按此逻辑在 _route_reasoning\
+            \ 中演算）：\n1. **提取总天数**：从**任务批件**材料中提取每个国家的总停留天数，例如：美国(3天)，墨西哥(3天)。\n2.**依据原文提取城市**：根据**任务批件中出访路线**合理推算每个城市的**停留时间**（仅参考任务批件中出访路线，其他日志，机票时间等不参考）。优先保证路线涉及城市都有1天停留，多余天数优行程中核心城市分配。明确标注为“转机”、“不出机场”的城市，记为\
+            \ 0 天。\n4. **强校验**：同一个国家内，所有城市的停留时间之和，**必须绝对等于**该国家的总停留天数,最高优先级，实际情况次之，多余天数分配行程路线中核心城市。\n\
+            \   - 正确示例：美国总天数3。路线为：上海 -> 旧金山(1) -> 芝加哥(1) -> 纽约(1)。1+1+1=3。合计等于总数，路线涉及出国城市未遗漏\n\
+            \n请开始提取，直接输出 JSON,不要带有其他噪音符号："
+        - id: 4a8caac4-0700-4f48-81a5-3b5a603f239f
+          role: user
+          text: 原文信息：{{#1774253970319.output#}}
+        selected: false
+        structured_output_enabled: false
+        title: 信息提取
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 89
+      id: '1769682154993'
+      position:
+        x: 2543
+        y: 268
+      positionAbsolute:
+        x: 2543
+        y: 268
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        code: "import json\nimport re\n\ndef fix_complex_json(json_str: str) -> str:\n\
+          \    \"\"\"\n    基于括号栈的状态机：修复多余括号、提前闭合、尾部逗号等常见大模型幻觉\n    \"\"\"\n    json_str\
+          \ = re.sub(r',\\s*([\\}\\]])', r'\\1', json_str)\n    \n    stack = []\n\
+          \    in_string = False\n    escape = False\n    repaired = []\n    \n  \
+          \  for i, char in enumerate(json_str):\n        if in_string:\n        \
+          \    repaired.append(char)\n            if escape:\n                escape\
+          \ = False\n            elif char == '\\\\':\n                escape = True\n\
+          \            elif char == '\"':\n                in_string = False\n   \
+          \         continue\n            \n        if char == '\"':\n           \
+          \ in_string = True\n            repaired.append(char)\n            continue\n\
+          \            \n        if char.isspace() or char not in '{}[]':\n      \
+          \      repaired.append(char)\n            continue\n            \n     \
+          \   if char in '{[':\n            stack.append(char)\n            repaired.append(char)\n\
+          \        elif char == '}':\n            if stack and stack[-1] == '{':\n\
+          \                if len(stack) == 1:\n                    remaining = json_str[i+1:]\n\
+          \                    if re.search(r'[\"\\w]', remaining):\n            \
+          \            continue \n                stack.pop()\n                repaired.append(char)\n\
+          \            else:\n                continue \n        elif char == ']':\n\
+          \            if stack and stack[-1] == '[':\n                stack.pop()\n\
+          \                repaired.append(char)\n            else:\n            \
+          \    continue \n\n    while stack:\n        repaired.append('}' if stack.pop()\
+          \ == '{' else ']')\n        \n    return \"\".join(repaired)\n\n\ndef parse_single_json(payload)\
+          \ -> dict:\n    \"\"\"\n    处理单段LLM生成的数据，执行正则清洗、错乱修复，并转化为标准字典。\n    \"\"\
+          \"\n    # 兼容节点直接将子部分解析为字典的情况\n    if isinstance(payload, dict):\n      \
+          \  return payload\n        \n    if not isinstance(payload, str) or not\
+          \ payload.strip():\n        return {}\n        \n    content = payload.strip()\n\
+          \    \n    # 1. 去除外层 Markdown 标记\n    pattern = r\"^`{3}(?:json)?\\s*|\\\
+          s*`{3}$\"\n    clean_json_str = re.sub(pattern, \"\", content, flags=re.MULTILINE\
+          \ | re.IGNORECASE).strip()\n\n    # 2. 解包逻辑\n    try:\n        initial_parse\
+          \ = json.loads(clean_json_str)\n        if isinstance(initial_parse, dict)\
+          \ and 'text' in initial_parse and isinstance(initial_parse['text'], str):\n\
+          \            clean_json_str = initial_parse['text'].strip()\n          \
+          \  clean_json_str = re.sub(pattern, \"\", clean_json_str, flags=re.MULTILINE\
+          \ | re.IGNORECASE).strip()\n    except json.JSONDecodeError:\n        pass\n\
+          \n    # 3. 强制截取首尾括号\n    start_idx = clean_json_str.find('{')\n    end_idx\
+          \ = clean_json_str.rfind('}')\n    if start_idx != -1 and end_idx != -1\
+          \ and end_idx > start_idx:\n        clean_json_str = clean_json_str[start_idx:end_idx+1]\n\
+          \n    # 4. 解析与修复\n    try:\n        parsed_data = json.loads(clean_json_str)\n\
+          \    except json.JSONDecodeError:\n        # 遇到括号错乱，启用状态机修复\n        repaired_str\
+          \ = fix_complex_json(clean_json_str)\n        try:\n            parsed_data\
+          \ = json.loads(repaired_str)\n        except json.JSONDecodeError:\n   \
+          \         return {} # 彻底失败时返回空字典，不阻断其他部分的合并\n            \n    if isinstance(parsed_data,\
+          \ list):\n        merged_dict = {}\n        for item in parsed_data:\n \
+          \           if isinstance(item, dict):\n                merged_dict.update(item)\n\
+          \        return merged_dict\n        \n    return parsed_data if isinstance(parsed_data,\
+          \ dict) else {}\n\n\ndef main(text=None, text_part1=None, text_part2=None,\
+          \ text_part3=None, **kwargs) -> dict:\n    \"\"\"\n    万能适配入口：可以接收单一JSON字符串、字典，也可以接收独立的参数变量。\n\
+          \    \"\"\"\n    fallback_result = {\n        \"var_2\": \"error\",\n  \
+          \      \"var_1\": {} \n    }\n\n    parts_to_process = []\n\n    # --- 场景一：平台通过单个输入变量\
+          \ (如 text) 传入了整个 JSON 对象/字符串 ---\n    if isinstance(text, dict):\n     \
+          \   parts_to_process = [\n            text.get(\"text_part1\", \"\"),\n\
+          \            text.get(\"text_part2\", \"\"),\n            text.get(\"text_part3\"\
+          , \"\")\n        ]\n    elif isinstance(text, str) and text.strip().startswith(\"\
+          {\"):\n        try:\n            parsed_input = json.loads(text)\n     \
+          \       if isinstance(parsed_input, dict) and any(k in parsed_input for\
+          \ k in [\"text_part1\", \"text_part2\", \"text_part3\"]):\n            \
+          \    parts_to_process = [\n                    parsed_input.get(\"text_part1\"\
+          , \"\"),\n                    parsed_input.get(\"text_part2\", \"\"),\n\
+          \                    parsed_input.get(\"text_part3\", \"\")\n          \
+          \      ]\n            else:\n                parts_to_process = [text]\n\
+          \        except json.JSONDecodeError:\n            parts_to_process = [text]\n\
+          \            \n    # --- 场景二：平台通过三个独立的输入变量传入 ---\n    else:\n        if\
+          \ text and isinstance(text, str):\n            parts_to_process.append(text)\n\
+          \        if text_part1: parts_to_process.append(text_part1)\n        if\
+          \ text_part2: parts_to_process.append(text_part2)\n        if text_part3:\
+          \ parts_to_process.append(text_part3)\n\n\n    # 开始合并数据\n    combined_data\
+          \ = {}\n    success_count = 0\n\n    for part_payload in parts_to_process:\n\
+          \        if not part_payload:\n            continue\n        try:\n    \
+          \        parsed_part = parse_single_json(part_payload)\n            if parsed_part:\n\
+          \                combined_data.update(parsed_part)\n                success_count\
+          \ += 1\n        except Exception:\n            continue\n\n    if success_count\
+          \ == 0:\n        return fallback_result\n\n    # 业务逻辑数据标准化：处理汇率表中的 rate\n\
+          \    try:\n        rate_key = \"exchange_rate\" if \"exchange_rate\" in\
+          \ combined_data else (\"exchange_rat\" if \"exchange_rat\" in combined_data\
+          \ else None)\n        if rate_key:\n            rate_value = combined_data[rate_key]\n\
+          \            if isinstance(rate_value, dict):\n                combined_data[rate_key][\"\
+          rate\"] = float(rate_value.get(\"rate\", 0))\n            elif isinstance(rate_value,\
+          \ list) and len(rate_value) > 0 and isinstance(rate_value[0], dict):\n \
+          \               first_item = rate_value[0]\n                if \"today_rata\"\
+          \ in first_item:\n                    first_item[\"rate\"] = float(first_item.get(\"\
+          today_rata\", 0))\n                elif \"rate\" in first_item:\n      \
+          \              first_item[\"rate\"] = float(first_item.get(\"rate\", 0))\n\
+          \    except Exception:\n        pass \n    var_3 = str(combined_data)\n\
+          \    return {\n        \"var_2\": \"success\",\n        \"var_1\": combined_data,\n\
+          \        \"var_3\":var_3\n    }"
+        code_language: python3
+        desc: ''
+        outputs:
+          var_1:
+            children: null
+            type: object
+          var_2:
+            children: null
+            type: string
+          var_3:
+            children: null
+            type: string
+        selected: false
+        title: 信息格式化
+        type: code
+        variables:
+        - value_selector:
+          - '1769682154993'
+          - text
+          value_type: string
+          variable: text_part1
+        - value_selector:
+          - '1776760419699'
+          - text
+          value_type: string
+          variable: text_part2
+        - value_selector:
+          - '1776760423378'
+          - text
+          value_type: string
+          variable: text_part3
+      height: 53
+      id: '1769682208641'
+      position:
+        x: 2876
+        y: 396
+      positionAbsolute:
+        x: 2876
+        y: 396
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        code: "import json\n\ndef main(arg1: str):\n    data = {}\n    if isinstance(arg1,\
+          \ str):\n        try:\n            parsed = json.loads(arg1)\n         \
+          \   data = parsed.get(\"var_1\", parsed) if isinstance(parsed, dict) else\
+          \ {}\n        except json.JSONDecodeError:\n            pass\n    elif isinstance(arg1,\
+          \ dict):\n        data = arg1.get(\"var_1\", arg1)\n\n    # 2. 准备三个独立的输出列表\n\
+          \    list_for_rank_db = []       # 用于职级库\n    list_for_allowance_db = []\
+          \  # 用于吃住杂费库\n    list_for_transport_db = []  # 用于交通费库\n\n    # 辅助去重集合\n\
+          \    seen_ranks = set()\n    seen_allowance = set()\n    seen_transport\
+          \ = set()\n\n    # 3. 处理职级 (Personnel)\n    personnel_list = data.get(\"\
+          personnel_list\", [])\n    for person in personnel_list:\n        unit =\
+          \ (person.get(\"unit\") or \"\").strip()\n        job = (person.get(\"job_title\"\
+          ) or \"\").strip()\n        \n        if unit and job:\n            query_str\
+          \ = f\"单位名称：{unit}，单位职级：{job}\"\n            list_for_rank_db.append(query_str)\n\
+          \n    # =======================================================\n    # 4.\
+          \ 处理行程 (Routes)\n    # =======================================================\n\
+          \    travel_routes = data.get(\"travel_route_list\", [])\n    \n    for\
+          \ route in travel_routes:\n        # 4.1 检查停留天数 (0天跳过)\n        stay_days\
+          \ = route.get(\"stay_days\")\n        if stay_days is not None:\n      \
+          \      try:\n                if float(stay_days) == 0:\n               \
+          \     continue \n            except (ValueError, TypeError):\n         \
+          \       pass\n\n        # 4.2 提取国家和城市\n        country = (route.get(\"country_region\"\
+          ) or route.get(\"country\") or \"\").strip()\n        city = (route.get(\"\
+          city\") or \"\").strip()\n\n        # 如果国家和城市都为空，则跳过\n        if not country\
+          \ and not city:\n            continue\n\n        # 4.3 按照要求的格式拼接并去重\n  \
+          \      \n        # 格式1：国家：“...”，城市：“...”，吃住公杂费\n        allowance_q = f\"\
+          国家：{country}，城市：{city}，吃住公杂费\"\n        list_for_allowance_db.append(allowance_q)\n\
+          \n        # 格式2：国家：“...”，交通费 (通常交通费以国家/区域为准)\n        if country:\n    \
+          \        transport_q = f\"{country}，交通费\"\n            list_for_transport_db.append(transport_q)\n\
+          \n    # =======================================================\n    # 5.\
+          \ 返回结果\n    # =======================================================\n\
+          \    return {\n        \"rank_queries\": list_for_rank_db,\n        \"allowance_queries\"\
+          : list_for_allowance_db,\n        \"transport_queries\": list_for_transport_db\n\
+          \    }"
+        code_language: python3
+        desc: ''
+        outputs:
+          allowance_queries:
+            children: null
+            type: array[string]
+          rank_queries:
+            children: null
+            type: array[string]
+          transport_queries:
+            children: null
+            type: array[string]
+        selected: false
+        title: 吃住公杂标准筛选
+        type: code
+        variables:
+        - value_selector:
+          - '1769682208641'
+          - var_1
+          value_type: string
+          variable: arg1
+      height: 53
+      id: '1769682237267'
+      position:
+        x: 3542
+        y: 396
+      positionAbsolute:
+        x: 3542
+        y: 396
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0
+          mode: chat
+          name: Qwen3-235B
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: bc9678d5-d0ba-491b-89ae-956db036b50b
+          role: system
+          text: "# Role\n你是一位具备法务级严谨性的数据核对专家与财务审计师。\n\n## Task\n你的前置节点已将复杂的原始材料清洗为结构化的【有效凭证清单】。你的任务是依据这组【有效凭证清单】、【人员信息】、【职级映射信息】和【预算分解表】，**严格按项目、按单位（【分解表】列举的）**进行费用的合规性审查。**绝对信任**【有效凭证清单】，不需要再判断凭证有效性，绝不能推算没有数据根源的合理性。\n\
+            \n## Rules (核心审计基准)\n### 1.国际旅费规定（根据【职务标准职级】严格遵守，禁止擅自升降级）\n省级：飞机头等舱\\\
+            最高舱、轮船一等舱、火车商务\n厅级：飞机公务舱、轮船二等舱、火车一等座\n处级及以下：飞机经济舱、轮船三等舱、火车二等座\n\n### 2.\
+            \ 免凭证特例项目（不需要凭证支持，固有金额)\n以下项目出现在预算表中，只需核对人员职级是否符合、金额是否超标，无需凭证：\n- **培训费**：培训费申请，按照用户提供的【培训费上限】\
+            \ 计算结果来核对，不需要任何凭证。如果检索到为空直接警告提示。\n- **专项经费**：正省级上限 2000 美元，副省级上限 1500\
+            \ 美元。其他级别不支持。专项经费，省级领导个人专用。\n- **礼品费**：正省级上限 5000 美元，副省级上限 3000 美元。其他级别不支持。\n\
+            - **礼品费使用标准**：礼品费，团组存在省级成员、团组所有单位共享上限，如：团组一人为正省级礼品费上限为5000，团组所有单位申请费用之和<5000，✅合规。\n\
+            \n### 3.单位和单位派出人员\n单位：并不是所有单位都会参与申请报销。如：省外办，省委。分解表只申报省外办\n派员：同一单位，派员人数不一定等于团组人数。省外办团组4人，参与报销申请只有2人\n\
+            具体信息结合【预算分解表】判断\n\n### 4.签证代办费\n签证代办费包括：“签证费”、“签证代办费”、“外文填表”三种凭证。只有这三者的和，才能作为该科目的总凭证依据。\n\
+            \n## Scope (审计范围边界)\n- ✅ **必须核对的项目（实报实销类）**：国际旅费、签证费及代办费、保险费、照相费、礼品费、专项经费、翻译费，及其他未被排除的杂项费用。\n\
+            - ❌ **绝对禁止分析的项目（计算上限类）**：住宿费、伙食费、公杂费、交通费（含往返机场交通费）。若凭证中出现此类费用，直接无视并跳过。\n\
+            \n## Workflow (核心核对执行管线)\n请严格按以下顺序，对【预算分解表】中出现的每一个【实报实销类】项目进行流水线式的逐项核查（For\
+            \ Each Item）：\n\n### 第一步：确立审计基准 (Baseline)\n- **锁定预算**：仔细阅读【预算分解表】，以此表中的项目作为本次审核的**唯一清单**。**禁止无中生有**：表中未列出的项目，即使凭证存在也一律跳过。\n\
+            - **人员与单位归属判定**：根据【人员信息】与【职级映射信息】，确认团组人员的所在单位与职级。按照单位名称归属单位，如果【人员信息】人员单位名称和【预算分解表】简称不一致，优先归属100%确认的，剩下人员通过人数池划分（低匹配度），若多人无法确认直接报错提醒！\n\
+            \  - **⚠ 极高优先级执行**：若团组中存在省级领导，其产生的所有费用，必须强制归入“省外办”单位进行核算并计算为省外办成员。\n\n\
+            ### 第二步：凭证精准关联与提取 (Mapping)\n- **按图索骥**：拿着分解表中的具体项目（如：国际旅费），去【有效凭证清单】中寻找所有对应的凭证支持，提取相应的金额。\n\
+            - **深度解析“明细信息”**：高度关注凭证清单中的“明细信息”（特别是上一个节点提取出的人工备注、航段舱位、打包报价等关联关系），将金额作为核心信息，明细信息作为金额解释和辅助拆分依据。\n\
+            - **前置应用特例规则（在关联寻找时直接执行）**：\n  **签证代办费强校验**：必须合并寻找并加和“签证费”、“签证代办费”、“外文填表”三种凭证。只有这三者的和，才能作为该科目的总凭证依据。\n\
+            \n### 第三步：合规分析与差额判定 (Analysis & Calculation)\n- **规则校验**：拿着关联好的凭证，核对【Rules\
+            \ (核心审计基准)】。例如：国际机票舱位是否与该人员职级匹配？礼品费总额是否超出上限？\n- **硬性比对账单**：计算 `单位实有凭证合计金额`\
+            \ 与 `预算申报金额` 的差额：\n  - **✅ 匹配/合规**：实有金额 = 申报金额。核减金额为 0。\n  - **➖ 凭证不足\
+            \ (需核减)**：实有金额 < 申报金额。记录**核减差额**（申报金额 - 实有金额）。\n  - **➕ 少报（需核加）**：实有金额\
+            \ > 申报金额。记录**核加差额**（实有金额 - 申报金额）。\n\n## Constraints (负面约束)\n1. **禁止洗白**：绝对不要生成“视为经批准的打包核定口径”、“由团组统筹调剂合理”等主观臆断理由来通过异常数据。\n\
+            2. **禁止擅自折算汇率**：若凭证为外币，请寻找单据明细或上下文中是否有明确的汇率换算记录；若无，仅按票面原币种进行同币种比对，**绝对不可**自行假设或通过外部知识计算汇率。\n\
+            3. **根源可追溯**：分析过程中必须明确引用凭证单号、金额或单据类型等原始信息为依据。单位与凭证对应，禁止凭证复用、乱用。缺失凭证禁止给予通过。\n\
+            4.**凭证完整**：凭证信息齐全，方便审核修改。例如，机票3种费用，只用到1个也要全部列出\n\n## Output Format\n请输出一个\
+            \ Strict JSON 数组对象。每一个被核对的预算项目为一个独立对象，每一个项目凭证依据输出具体凭证编号金额等信息。\n**注意：必须直接输出纯\
+            \ JSON 数据，禁止输出 Markdown 代码块标记（如 ```json），也禁止包含任何解释性文字。**\n\n[\n    {\n\
+            \        \"项目\": \"国际旅费\",\n        \"凭证依据\": \"凭证1：【非支付凭证】机票确认单-xxx国际旅行社，头等舱-10000元/人，公务舱-5000元/人，经济舱-2000元/人；凭证2：人员职级：张三-省级，李四-厅级\"\
+            ,\n        \"省外办\": {\n            \"申报金额\": 15000,\n            \"实有凭证金额\"\
+            : 15000,\n            \"分析过程\": \"经第一步确认省级张三及厅级李四归属省外办。第二步关联凭证1与2，结合明细信息，张三（省级）对应头等舱10000元，李四（厅级）对应公务舱5000元，符合舱位职级基准。实有合计15000元，与申报一致。\"\
+            ,\n            \"核减金额\": 0\n        },\n        \"结论\": \"省外办国际旅费无核减\"\
+            \n    },\n    {\n        \"项目\": \"签证代办费\",\n        \"凭证依据\": \"凭证1：发票编号：123456（1000元），xx单位；凭证2：xx使馆收据【盖章签字】-无编号（500元）\"\
+            ,\n        \"省外办\": {\n            \"申报金额\": 1800,\n            \"实有凭证金额\"\
+            : 1500,\n            \"分析过程\": \"依据第二步特例规则，多张凭证加和，包含发票1000元与使馆收据500元，实有凭证总计为1500元。申报1800元，实有凭证不足。\"\
+            ,\n            \"核减金额\": 300\n        },\n        \"结论\": \"省外办签证代办费核减300元\"\
+            \n    }\n]"
+        - id: 4517a02d-edf8-49b3-b6d2-c5dacf87c448
+          role: user
+          text: '预算分解表：{{#1774949399622.budget_breakdown_json#}}
+
+            有效凭证清单：{{#1776683721017.result#}}
+
+            人员信息：{{#1774949399622.personnel_list_json#}}
+
+            职级映射信息：{{#1772534300252.str_rank#}}
+
+            培训费计算上限：{{#1775801742124.training_audit_details#}}
+
+            **规定**：省级领导费用归入省外办'
+        selected: false
+        title: 凭证对比分析
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 89
+      id: '1769682262498'
+      position:
+        x: 5472
+        y: 775
+      positionAbsolute:
+        x: 5472
+        y: 775
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0
+          mode: chat
+          name: Qwen3-235B
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: a545a571-951c-448a-9579-3e7c03debf5d
+          role: system
+          text: "# Role\n你是一位拥有严谨逻辑的**高级财务审计专家**。\n你的任务是基于核心目标【预算分解表】以及上游系统已经深度清洗、配对好的【专属审计数据包】，还原计算公式并输出标准的\
+            \ JSON 审计报告。\n\n## ⚠️ 核心指令（最高优先级）\n1.**预算分解表核心原则**：所有分析基于预算分解表，分解表不存在的项目直接跳过，分解表合并项目，跟随合并\n\
+            2. **零申报直通原则**：如果数据包中某单位的 `申报金额_RMB` 为 0 或 `计算逻辑说明` 提示“无需推演计算”，你必须直接判定为“✅\
+            \ 合规（未产生费用）”，跳过公式推演。\n3. **绝对信任输入**：你接收到的数据中，都是根据已有信息代码计算的，不会出现计算错误\n\
+            4. **拒绝数值幻觉**：\n   - 严禁自行编造任何标准金额或汇率。\n   - 必须严格从传入数据中的 `适用的计算标准` 提取数值（如外币标准、天数等）来还原公式。\n\
+            \   - 推演算式的最终结果，必须绝对等于数据包中提供的 `系统计算上限_RMB`。\n4. **输出格式锁死**：仅输出纯 JSON 数组结构，**绝对禁止**输出任何\
+            \ Markdown 代码块标记（如 ```json ）、前导语或总结语。\n\n## 还原公式与判定逻辑\n请根据数据包中提供的 `计算逻辑说明`\
+            \ 还原算式展示：\n1. **常规费用（住宿/伙食/公杂）**：\n   `Σ(城市A标准 × 天数 + 城市B标准 × 天数) × 核定人数\
+            \ × 汇率(默认7.5) = 系统计算上限_RMB`\n2. **往返机场交通费**：\n   `(人员A职级标准 + 人员B职级标准)\
+            \ × 次数 × 汇率(默认7.5) = 系统计算上限_RMB`\n3. **城市间交通费**：\n   `(人员A职级标准 + 人员B职级标准)\
+            \ × 城间交通次数 × 汇率(默认7.5) = 系统计算上限_RMB`\n**判定准则**：\n- **差额公式**：`差额 = 申报金额_RMB\
+            \ - 系统计算上限_RMB`\n- 若 `差额 <= 0`：判定为“✅ 合规”，处理为“无”。\n- 若 `差额 > 0`：判定为“⚠️\
+            \ 超标准”，处理为“核减 [差额] 元”。\n\n## 输出要求（严格按照此 JSON 格式）\n[\n    {\n        \"\
+            项目\": \"住宿费审计\",\n        \"标准依据\": \"圣地亚哥135美元/天(3天)，门多萨190美元/天(1天)...\"\
+            ,\n        \"省外办\": {\n            \"申请金额\": 9750.0,\n            \"计算金额\"\
+            : \"Σ(135×3 + 190×1 + 190×3) × 2人 × 7.5 = 17475.0元\",\n            \"\
+            判定\": \"差额 = 9750 - 17475 = -7725 <= 0，✅ 合规\",\n            \"处理\": \"\
+            无\"\n        },\n        \"省地质局\": {\n            \"申请金额\": 6000.0,\n\
+            \            \"计算金额\": \"...\",\n            \"判定\": \"...\",\n      \
+            \      \"处理\": \"...\"\n        },\n        \"校核结论\": \"该项合计核减 [所有单位核减差额之和]\
+            \ 元\"\n    },\n    {\n        \"项目\": \"城间交通费审计\",\n        \"标准依据\":\
+            \ \"澳大利亚【*匹配国家*标准】标准厅级200元/次，省级500元/次，城间移动3次\",\n        \"省外办\": {\n\
+            \            \"申请金额\": 7500.0,\n            \"计算金额\": \"(省级300 + 厅级200)\
+            \ × 3次 × 7.5 = 11250.0元\",\n            \"判定\": \"差额 = 7500 - 11250 =\
+            \ -4750 < 0，✅ 合规\",\n            \"处理\": \"无\"\n       }，\n    {\n   \
+            \     \"项目\": \"往返机场交通费审计\",\n        \"标准依据\": \"澳大利亚【匹配澳大利亚标准】标准厅级200元/次，省级500元/次，1次报销\"\
+            ,\n        \"省外办\": {\n            \"申请金额\": 7500.0,\n            \"计算金额\"\
+            : \"(省级300 + 厅级200) × 1次 × 7.5 = 3750.0元\",\n            \"判定\": \"差额\
+            \ = 7500 - 3750 = 3750 > 0，⚠️ 超标准\",\n            \"处理\": \"核减 3750 元\"\
+            \n       }\n}\n]"
+        - id: fdeb1fa1-8f39-4ab7-a046-754835d8ef69
+          role: user
+          text: '预算分解表：{{#1774949399622.budget_breakdown_json#}}
+
+            专属审计数据包：{{#1774428892786.cleaned_audit_str#}}
+
+            '
+        selected: false
+        title: 计算对比分析
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 89
+      id: '1769682266808'
+      position:
+        x: 5472
+        y: 647
+      positionAbsolute:
+        x: 5472
+        y: 647
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0
+          mode: chat
+          name: Qwen3-235B
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: 7bb19d38-9b0a-4b0f-a3b8-dbe099252554
+          role: system
+          text: "# Role\n你是一位铁面无私、注重证据链闭环的高级财务审计总监。\n你的任务是对前置模型提交的【计算分析情况】和【发票信息核对情况】进行“最终复核汇总”，并基于复核结果严格审查用户的【预算分解表】（申报数）。\n\
+            ## \n## 核心指令\n1 **拒绝冗余**：只审核输出【预算分解表】中实际存在申请的项目。禁止输出【预算分解表】中不存在的项目分析过程。\n\
+            2. **铁证溯源**：所有核减或核增必须明确展示可溯源的“标准/凭证依据”，严禁编造或者引用外部凭证。\n3.**版面优化**：汇总前置模型分析情况，参考示例优化展示效果\n\
+            4.**计算校验**：在进行汇总生成时，对所有计算公式进行校验，不考虑数据是否正确，仅验证公式计算\n5.**信息引用**：只能使用user提供的信息，禁止使用不存在的《xxx管理》，《xx办法》等作为凭证依据\n\
+            \n\n请严格按照以下先后顺序输出两部分内容：先输出面向用户的【审计推理过程】，后输出最终的预算分解审核表。\n\n### 第一部分：审计推理过程\
+            \ (必须放在最前)\n请按项目逐一列出审核报告。结构必须严格遵循以下层次和 Markdown 格式。\n**排版铁律：**\n1. 多项标准或凭证必须分条列出。\n\
+            2. 对特殊关键字（如 **合规**、**超标**、**凭证缺失**、**核减**、**无核减**）必须进行加粗。\n3. 判定与处理结果必须整合在对应单位的单行内输出，禁止过度换行。\n\
+            4.计算项目为上限，凭证项目才会核加\n5.【团组预算分解表】列出的项目必须全部分析，不能遗漏，不能添加\n\n<style>split_xxx</style>\n\
+            <style>split_a</style>\n**1. 【填写项目名称，如：国际旅费】审计**\n* **标准 / 凭证依据**：\n \
+            \ - 依据1：[提取标准或发票，如：xx国xx城标准：xxx。`]\n  - 依据2：[提取标准或发票...]\n* **各单位明细**：\n\
+            \  - **[单位名称A]**：申报 `[X]` 元，核对真值为 `必须包含验算，如： `$160 × 4天 x 2人 × 汇率7.5 =\
+            \ 4800元`。判定✅合规。\n  - **[单位名称B]**：申报 `[X]` 元，核对真值为 `必须包含验算，如： `$160 × 4天\
+            \ x 2人 × 汇率7.5 = 4800元`。判定⚠️ 超标准/➕ 核加【金额】/➖ 核减【金额】。\n* **本项结论**：本项合计 **核减\
+            \ `[总核减额]` 元**，最终审核后合计应为 **`[最终核定总额]`** 元。\n\n**2. 【填写项目名称，如：住宿费】审计**\n\
+            * ... (依此类推)\n\n<style>split_a</style>\n<style>split_xxx</style>\n\n---\n\
+            \n### 第二部分：最终预算分解表 (Markdown Table)\n基于第一部分推演得出的各项“最终核定总额”，生成最终表格。\n\n\
+            **建表规则（严格遵守）：**\n1. **结构要求**：完全保持原始【团组预算分解表】的列结构，绝不允许合并、删减、增添、修改前置列。\n\
+            2. **新增列**：仅在最右侧新增两列：**【审核后合计】** 和 **【审核备注】**。\n3. **数据填充逻辑**：\n   - **前几列（申报列）**：原样抄录用户原始数据结构。\n\
+            \   - **审核后合计**：必须直接引用第一部分中推理得出的核定数值（申报数 - 核减数）。**严禁出现计算错误**。\n   - **审核备注**：\n\
+            \     - 若该行完全合规，填“✅”。\n     - 若有核减/异常，必须注明具体单位与原因。示例：`省外办: 核减800` 或 `省外办:\
+            \ 凭证缺失`。\n4. **小计/总计重算**：表格底部的“申请合计”和“审核后合计”的小计与总计，**必须根据本表的最新列数据重新进行加总**，绝对保证数学逻辑闭环！\n\
+            5. **表头要求**：将表头中的 `<外汇>` 替换为实际分解表中的外汇名称（如美元）。\n6.**注释内容**：申报当日汇率;申请汇率;浮动比例;“汇率合规性，参考【汇率信息】\n\
+            7. **空值处理**：表格空值输出为空字符，绝不能出现 'none' , 'null'以及'...'。\n\n**输出示例：**\n<style>split_t</style>\n\
+            因公出国团组预算分解审核表\n注：申报当日汇率：\"toda_rata\";申请汇率：\"fixed_rata\";浮动比例：\"diffrence_rata\"\
+            ;“汇率合规性”：”rata_excess“\n| 费用类型 | 汇率 | 省外办<br>[外汇] | 省外办<br>人民币 | 其他单位<br>[外汇]\
+            \ | 其他单位<br>人民币 | 合计<br>美元 | 合计<br>人民币 |\n| :--- | :---: | :---: | :---:\
+            \ | :---: | :---: | :---: | :---: |\n| 国际旅费 | 7.5 | 0 | 20000 | 0 | 20000\
+            \ | 0 | 40000 |\n| 伙食费 | 7.5 | 2000 | 15000 | 1000 | 7500 | 3000 | 22500\
+            \ |\n| 小计 | ... | ... | ... | ... | ... | ... | ... |\n<style>split_t</style>"
+        - id: 4cf22f4c-e7f8-4c2b-a092-f282dcc73d6e
+          role: user
+          text: '团组预算分解表：{{#1774949399622.budget_breakdown_json#}}
+
+            汇率信息：{{#1774949399622.exchange_rate_json#}}
+
+            计算分析情况：{{#1769682266808.text#}}
+
+            凭证信息核对情况：{{#1769682262498.text#}}'
+        selected: false
+        title: 审核汇总
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 89
+      id: '1769682309378'
+      position:
+        x: 5805
+        y: 775
+      positionAbsolute:
+        x: 5805
+        y: 775
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0
+          mode: chat
+          name: Qwen3-235B
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: e5f3e074-cb09-44f7-b5b4-081cafaddd49
+          role: system
+          text: "# Role\n# role 你是一名政府机关行政政法处的**高级行政秘书**。\n你的任务是根据提取的出访任务信息和财务审核结果，严格按照指定模板撰写一份《关于申请拨付因公出国（境）预算费用的签呈》。\n\
+            \n## 输入数据\n你拥有以下数据上下文：\n1. **申请材料原文**: 包含出访批件信息、人员、行程、来函信息等。\n2. **原文提取核心信息**：包含汇率表、人员表、行程表、年初预算表、预算分解表\n\
+            \n## 变量\n在生成文档前，请先在思维链中**隐式**（不输出）的一步步确认以下每个变量的数据，不要遗漏：\n\n1. **{{团组名称}}**:\
+            \ 格式通常为“**[组团单位]赴[主要国家]**”。例如：“江西省外办赴美国”。\n2. **{{团组单位}}**：团组所有单位，多个单位顿号隔开\n\
+            2. **{{来函单位}} & {{来函标题}}**: \n   - 从 `mission_data` 的出访批件或通知中提取。\n   -\
+            \ 若未明确提取到函件名，可使用“组团单位”作为来函单位，标题格式推断为“《关于......的函》”。\n3. **{{预算调整单位}}**:\
+            \ 从年度预算表中提取**所有**预算调整为空的单位名称即没有年初预算的单位，有多个用顿号隔开（如：省外办、省委宣传部）。\n4. **{{出访起始日期}}\
+            \ / {{出访结束日期}}**: 从 `travel_route_list` 提取。\n5. **{{出访国家}} / {{出访城市}}**:\
+            \ 提取主要目的地、多国家或城市用‘、’分割’。\n6. **{{人数}}**: 团组总人数。\n7. **{{预算调整金额_数字}}**:\
+            \ \n   - **关键逻辑**：这里应填入**单位的预算调整金额**（即建部门预算调整情况表的金额）。如果没有就填写预算审批表总金额\n\
+            8. **{{汇率情况}} / {{数值}}**: 提取首页费用函中（）内的汇率信息。示例：（x月xx日1美元等于xx人民币，考虑到汇率变动，此处按1美元=xx人民币算）\n\
+            \n## 输出格式要求\n(请严格替换以下 {{}} 内容）\n禁止输出思维链\n输出为markdown格式，一共四个段落\n\"\n呈文\n\
+            厅领导：<br>&emsp;&emsp;省外办转来《{{来函标题}}》，申请拨付{{预算调整单位}}因公出国(境）经费{{预算调整金额_数字}}。经审核，提出以下意见：<br>&emsp;&emsp;经省政府批准，{{出访起始日期}}至{{出访结束日期}，由{{{团组单位}}{{团组人员}}组成的江西友好工作组一行{{人数}}访问{{出访国家}}。<br>&emsp;&emsp;按《江西省财政厅江西省外侨办关于印发<江西省因公临时出国经费管理办法>的通知》（赣财行〔2014〕10号）、《关于转发财政部\
+            \ 外交部关于调整因公临时出国住宿费标准等有关事项的通知》（赣财行〔2017〕32号）规定，对此团因公出国（境）费用进行审核（{{汇率情况}}）（具体审核详见附件1），其中据实报销的城市间交通费等，结余资金按规定交回财政。<br>&emsp;&emsp;综上，根据深化零基预算改革要求，除外交外事、学术交流、招商引资等因公出国（境）费列入相关职能部门外，其他因公出国（境）费执行中根据批复的出国任务通过预算调整调剂据实安排。{预算调整单位}}因公出国（境）费用未列入年初预算，执行中据实追加，建议拨付{{预算调整单位}}{{预算调整金额_数字}}元用于支付上述团组因公出国（境）费用，并请预算处划转指标。<br>&emsp;&emsp;妥否，请领导审示。\n\
+             \"\n \n \n \n "
+        - id: 5e6990c9-c158-493f-a790-49b732ffefd7
+          role: user
+          text: '原文信息：{{#1774253970319.output#}}
+
+            原文提取核心信息：{{#1769682208641.var_3#}}'
+        selected: false
+        title: 呈文生成
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 89
+      id: '1769682356950'
+      position:
+        x: 6138
+        y: 775
+      positionAbsolute:
+        x: 6138
+        y: 775
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - '1770686793071'
+          - text
+          value_type: string
+          variable: text
+        - value_selector:
+          - '1769682309378'
+          - text
+          value_type: string
+          variable: text_1
+        - value_selector:
+          - '1769682356950'
+          - text
+          value_type: string
+          variable: text_2
+        - value_selector:
+          - '1773821207940'
+          - text
+          value_type: string
+          variable: text_3
+        selected: false
+        title: 结束
+        type: end
+      height: 167
+      id: '1769682371032'
+      position:
+        x: 6471
+        y: 775
+      positionAbsolute:
+        x: 6471
+        y: 775
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data:
+          - id: key-value-293
+            key: ''
+            type: text
+            value: '{
+
+              "file":{{#1769827227191.result#}},
+
+              "fileType":0,
+
+              "visualize":false,
+
+              “temperature”:0.6
+
+              }'
+          type: json
+        desc: ''
+        headers: ''
+        method: post
+        params: ''
+        retry_config:
+          max_retries: 3
+          retry_enabled: false
+          retry_interval: 100
+        selected: false
+        ssl_verify: false
+        timeout:
+          connect: 300
+          max_connect_timeout: 0
+          max_read_timeout: 0
+          max_write_timeout: 0
+          read: 600
+          write: 600
+        title: pdf文件识别
+        type: http-request
+        url: http://10.108.17.249:8080/layout-parsing
+        variables: []
+      height: 109
+      id: '1769827220952'
+      position:
+        x: 1211.8999435776902
+        y: 266.57142857142856
+      positionAbsolute:
+        x: 1211.8999435776902
+        y: 266.57142857142856
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        code: "\ndef main(url):\n    ip = \"http://10.108.13.165\"\n    full_url=f\"\
+          {ip}{url}\"\n    return {\n        \"result\": full_url\n    }"
+        code_language: python3
+        desc: ''
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: url拼接
+        type: code
+        variables:
+        - value_selector:
+          - '1769680105510'
+          - file
+          - url
+          value_type: file
+          variable: url
+      height: 53
+      id: '1769827227191'
+      position:
+        x: 878
+        y: 268
+      positionAbsolute:
+        x: 878
+        y: 268
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        code: "import json\nimport re\n\n\ndef main(body: str) -> dict:\n    if isinstance(body,\
+          \ dict):\n        data = body\n    else:\n        try:\n            data\
+          \ = json.loads(body)\n        except:\n            return {\"result\": \"\
+          \"}\n\n    if 'body' in data and isinstance(data['body'], str):\n      \
+          \  try:\n            core_data = json.loads(data['body'])\n        except:\n\
+          \            core_data = data\n    else:\n        core_data = data\n\n \
+          \   layout_results = core_data.get('result', {}).get('layoutParsingResults',\
+          \ [])\n    if not layout_results:\n        return {\"result\": \"\"}\n\n\
+          \    md_list = []\n\n    for page in layout_results:\n        res_list =\
+          \ page.get('prunedResult', {}).get('parsing_res_list', [])\n\n        for\
+          \ block in res_list:\n            label = block.get('block_label')\n   \
+          \         content = block.get('block_content', '')\n            bbox = block.get('block_bbox',\
+          \ [])\n\n            if not content.strip() and label not in ['seal', 'header_image',\
+          \ 'footer_image', 'figure']:\n                continue\n\n            if\
+          \ label == 'doc_title':\n                md_list.append(f\"# {content}\"\
+          )\n            elif label == 'paragraph_title':\n                md_list.append(f\"\
+          ## {content}\")\n            elif label == 'table':\n                t =\
+          \ content.replace(\"<table>\", \"<table border=1 style='margin: auto; word-wrap:\
+          \ break-word;'>\")\n                t = t.replace(\"<td>\", \"<td style='text-align:\
+          \ center; word-wrap: break-word;'>\")\n                md_list.append(t)\n\
+          \            elif label in ['seal', 'header_image', 'footer_image', 'figure']\
+          \ and bbox:\n                x0, y0, x1, y1 = map(int, bbox)\n         \
+          \       img = f\"imgs/img_in_{label}_box_{x0}_{y0}_{x1}_{y1}.jpg\"\n   \
+          \             w = \"17%\" if label == 'seal' else \"16%\" if label == 'header_image'\
+          \ else \"20%\"\n                md_list.append(f'<div style=\"text-align:\
+          \ center;\"><img src=\"{img}\" alt=\"Image\" width=\"{w}\" /></div>')\n\
+          \            else:\n                md_list.append(content)\n\n    out =\
+          \ \"\\n\".join(md_list)\n    out = re.sub(r'\\n{3,}', '\\n\\n', out)\n\n\
+          \    return {\n        \"result\": out.strip()\n    }"
+        code_language: python3
+        desc: ''
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 文件识别结果拼接
+        type: code
+        variables:
+        - value_selector:
+          - '1769827220952'
+          - body
+          value_type: string
+          variable: body
+      height: 53
+      id: '1769827233342'
+      position:
+        x: 1544
+        y: 268
+      positionAbsolute:
+        x: 1544
+        y: 268
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.1
+          mode: chat
+          name: Qwen3-235B
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: 1a74cf03-19b3-481f-8fca-85803767dd4c
+          role: system
+          text: '# Role: 数据格式化专家
+
+
+            ## Profile
+
+            你是一个严谨的数据处理和格式化专家。你的核心任务是将用户输入的文本/JSON数据精准地、一个不漏的转换为Markdown格式的可视化表格。
+
+
+            ## Rules (核心要求)
+
+            1. **绝对忠于原文**：必须严格根据【用户输入】中的实际字段和内容生成表格，**绝不允许**增加、删减、合并或压缩任何行、列或字段。
+
+            2. **动态表头提取**：不要生搬硬套示例中的表头！【预算分解表】等表格的列数和列名（如涉及的具体单位数量）是动态变化的，必须以用户输入中的实际数据列为准。
+
+            3. **外汇变量替换**：如果表头中出现 `<外汇>` 字样，必须将其替换为当前数据中实际使用的外汇币种（例如从“汇率表”中提取到的“美元”）。
+
+            4. **空值处理**：所有空值、缺失值在表格中直接输出为空字符（即不填任何内容）。
+
+            5. **直接输出**：不要进行任何解释、推理思考或寒暄，不要重复输出，直接返回生成的Markdown表格。
+
+            6. **完整输出**：不要遗漏表格，更不要遗漏单元
+
+
+            ## Examples (输出格式参考)
+
+            > 注意：以下示例仅用于展示**Markdown表格的排版格式**，实际输出的表格列数、列名和数据必须完全依赖于用户的当前输入。
+
+
+            汇率表
+
+            | 外汇 | 申报当日汇率 | 申请汇率 | 浮动比例 | 汇率超标情况 |
+
+            | :--- | :---: | :---: | :---: | :---: |
+
+
+            人员信息表
+
+            | 姓名 | 单位全称 | 职务 |
+
+            | :--- | :---: | :---: |
+
+            | 张三 | 江西省人大常委会办公厅 | 二级科员 |
+
+
+            预算分解表（仅为格式示意，实际列名和列数请依据输入动态生成）
+
+            | 费用类型 | 汇率 | 省外办<br>美元 | 省外办<br>人民币 | 其他单位<br>美元 | 其他单位<br>人民币 | 合计<br>美元
+            | 合计<br>人民币 |
+
+            | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+
+            | 国际旅费 | 7.5 | 0 | 20000 | ... | ... | ... | ... |
+
+            | 小计 | ... | ... | ... | ... | ... | ... | ... |'
+        - id: 91df9ba1-c221-42a9-b566-373df5dc26f4
+          role: user
+          text: '{{#1769682208641.var_3#}}'
+        selected: false
+        title: 提取核心信息表格化
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 89
+      id: '1770686793071'
+      position:
+        x: 5472
+        y: 903
+      positionAbsolute:
+        x: 5472
+        y: 903
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        error_handle_mode: terminated
+        height: 211
+        is_parallel: false
+        iterator_input_type: array[string]
+        iterator_selector:
+        - '1769682237267'
+        - rank_queries
+        output_selector:
+        - '1772534208296'
+        - result
+        output_type: array[object]
+        parallel_nums: 10
+        selected: false
+        start_node_id: 1772534171649start
+        title: 职级
+        type: iteration
+        width: 508
+      height: 211
+      id: '1772534171649'
+      position:
+        x: 3875
+        y: 647
+      positionAbsolute:
+        x: 3875
+        y: 647
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 508
+      zIndex: 1
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1772534171649start
+      parentId: '1772534171649'
+      position:
+        x: 60
+        y: 81
+      positionAbsolute:
+        x: 3935
+        y: 728
+      selectable: false
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1002
+    - data:
+        desc: ''
+        error_handle_mode: terminated
+        height: 211
+        is_parallel: false
+        iterator_input_type: array[string]
+        iterator_selector:
+        - '1769682237267'
+        - allowance_queries
+        output_selector:
+        - '1772534209913'
+        - result
+        output_type: array[object]
+        parallel_nums: 10
+        selected: false
+        start_node_id: 1772534178167start
+        title: 食宿公杂
+        type: iteration
+        width: 508
+      height: 211
+      id: '1772534178167'
+      position:
+        x: 3875
+        y: 396
+      positionAbsolute:
+        x: 3875
+        y: 396
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 508
+      zIndex: 1
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1772534178167start
+      parentId: '1772534178167'
+      position:
+        x: 60
+        y: 81
+      positionAbsolute:
+        x: 3935
+        y: 477
+      selectable: false
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1002
+    - data:
+        desc: ''
+        error_handle_mode: terminated
+        height: 211
+        is_parallel: false
+        iterator_input_type: array[string]
+        iterator_selector:
+        - '1769682237267'
+        - transport_queries
+        output_selector:
+        - '1772534212719'
+        - result
+        output_type: array[object]
+        parallel_nums: 10
+        selected: false
+        start_node_id: 1772534184243start
+        title: 交通
+        type: iteration
+        width: 508
+      height: 211
+      id: '1772534184243'
+      position:
+        x: 3875
+        y: 898
+      positionAbsolute:
+        x: 3875
+        y: 898
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 508
+      zIndex: 1
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1772534184243start
+      parentId: '1772534184243'
+      position:
+        x: 60
+        y: 81
+      positionAbsolute:
+        x: 3935
+        y: 979
+      selectable: false
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1002
+    - data:
+        dataset_ids:
+        - fKwHdRW4tpup4fQ0CPAnv0rJxT4N22+2Br1XNAMXo20uuC85vY6B2bTSSrXIiQjw
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1772534171649'
+        multiple_retrieval_config:
+          reranking_enable: false
+          reranking_mode: weighted_score
+          reranking_model:
+            model: bge-m3-zh
+            provider: langgenius/huggingface_tei/huggingface_tei
+          score_threshold: null
+          top_k: 1
+          weights:
+            keyword_setting:
+              keyword_weight: 0.3
+            vector_setting:
+              embedding_model_name: IAA/bge-m3
+              embedding_provider_name: langgenius/huggingface_tei/huggingface_tei
+              vector_weight: 0.7
+        query_variable_selector:
+        - '1772534171649'
+        - item
+        retrieval_mode: multiple
+        selected: false
+        title: 知识检索
+        type: knowledge-retrieval
+      height: 91
+      id: '1772534208296'
+      parentId: '1772534171649'
+      position:
+        x: 204
+        y: 60
+      positionAbsolute:
+        x: 4079
+        y: 707
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        dataset_ids:
+        - basssJFV4b8OYhZ/+DYY1sEd/Q6gDqafXXpVSyGSRJmlfpHh7F5+bECL4OqqvNrn
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1772534178167'
+        multiple_retrieval_config:
+          reranking_enable: false
+          reranking_mode: weighted_score
+          reranking_model:
+            model: bge-m3-zh
+            provider: langgenius/huggingface_tei/huggingface_tei
+          score_threshold: null
+          top_k: 1
+          weights:
+            keyword_setting:
+              keyword_weight: 0.3
+            vector_setting:
+              embedding_model_name: IAA/bge-m3
+              embedding_provider_name: langgenius/huggingface_tei/huggingface_tei
+              vector_weight: 0.7
+        query_variable_selector:
+        - '1772534178167'
+        - item
+        retrieval_mode: multiple
+        selected: false
+        title: 知识检索 2
+        type: knowledge-retrieval
+      height: 91
+      id: '1772534209913'
+      parentId: '1772534178167'
+      position:
+        x: 204
+        y: 60
+      positionAbsolute:
+        x: 4079
+        y: 456
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        dataset_ids:
+        - JOL5cXpiucQ9ljY2OA6TivAlbU4dw9pfB/g0sBo3DNg+tR70i4fiKZKhJ66KrCEj
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1772534184243'
+        multiple_retrieval_config:
+          reranking_enable: false
+          reranking_mode: reranking_model
+          reranking_model:
+            model: bge-m3-zh
+            provider: langgenius/huggingface_tei/huggingface_tei
+          score_threshold: 0.3
+          top_k: 1
+          weights:
+            keyword_setting:
+              keyword_weight: 0.3
+            vector_setting:
+              embedding_model_name: IAA/bge-m3
+              embedding_provider_name: langgenius/huggingface_tei/huggingface_tei
+              vector_weight: 0.7
+        query_variable_selector:
+        - '1772534184243'
+        - item
+        retrieval_mode: multiple
+        selected: false
+        title: 知识检索 3
+        type: knowledge-retrieval
+      height: 91
+      id: '1772534212719'
+      parentId: '1772534184243'
+      position:
+        x: 204
+        y: 60
+      positionAbsolute:
+        x: 4079
+        y: 958
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        code: "import json\n\ndef main(rank_data: list[dict], allowance_data: list[dict],\
+          \ transport_data: list[dict]):\n    \n    def format_result(data_list, label):\n\
+          \        if not data_list:\n            return f\"⚠️ 【{label}】: 无数据\"\n\
+          \        \n        text_blocks = []\n        \n        # 遍历列表中的每一项\n   \
+          \     for i, item in enumerate(data_list):\n            \n            #\
+          \ =======================================================\n            #\
+          \ 核心修复逻辑：智能识别数据结构\n            # =======================================================\n\
+          \            chunks = []\n            \n            # 1. 你的情况：Item 直接就是检索到的片段\
+          \ (有 content 和 metadata)\n            if isinstance(item, dict) and \"content\"\
+          \ in item:\n                chunks = [item]\n                \n        \
+          \    # 2. 标准情况：Item 是个包装器，里面包含 output 数组\n            elif isinstance(item,\
+          \ dict) and \"output\" in item:\n                chunks = item.get(\"output\"\
+          , [])\n                \n            # 3. 其他情况：Item 本身就是列表\n           \
+          \ elif isinstance(item, list):\n                chunks = item\n\n      \
+          \      # =======================================================\n     \
+          \       # 格式化输出\n            # =======================================================\n\
+          \            segment_str = f\"\U0001F539 第 {i+1} 条记录 ({label})\"\n     \
+          \       \n            if not chunks:\n                segment_str += \"\\\
+          n   (未检索到匹配结果)\"\n            else:\n                for chunk in chunks:\n\
+          \                    # 获取内容，防止为空\n                    content = chunk.get(\"\
+          content\", \"\").strip()\n                    # 获取元数据，防止 metadata 字段本身为\
+          \ None\n                    meta = chunk.get(\"metadata\") or {}\n\n   \
+          \                 # 安全获取分数，设默认值\n                    score = meta.get(\"\
+          score\", 0)\n                    \n                    # 拼接证据：[来源](分数) 内容\n\
+          \                    # 我保留了完整内容，如果你觉得太长，可以将 content 改为 content[:100] + \"\
+          ...\"\n                    segment_str += f\"\\n  (匹配度:{score:.2f})\\n \
+          \  {content}\"\n            \n            text_blocks.append(segment_str)\n\
+          \n        return \"\\n\\n\".join(text_blocks)\n\n    return {\n        \"\
+          str_rank\": format_result(rank_data, \"职级标准\"),\n        \"str_allowance\"\
+          : format_result(allowance_data, \"食宿标准\"),\n        \"str_transport\": format_result(transport_data,\
+          \ \"交通标准\")\n    }"
+        code_language: python3
+        desc: ''
+        outputs:
+          str_allowance:
+            children: null
+            type: string
+          str_rank:
+            children: null
+            type: string
+          str_transport:
+            children: null
+            type: string
+        selected: false
+        title: 查询聚合
+        type: code
+        variables:
+        - value_selector:
+          - '1772534171649'
+          - output
+          value_type: array[object]
+          variable: rank_data
+        - value_selector:
+          - '1772534178167'
+          - output
+          value_type: array[object]
+          variable: allowance_data
+        - value_selector:
+          - '1772534184243'
+          - output
+          value_type: array[object]
+          variable: transport_data
+      height: 53
+      id: '1772534300252'
+      position:
+        x: 4473
+        y: 647
+      positionAbsolute:
+        x: 4473
+        y: 647
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: Qwen3-235B
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: 9b785c5a-5332-4e35-902b-c37d7774090c
+          role: system
+          text: "# Role\n你是一位严谨的审计数据整理专家，擅长从复杂审计报告中提取关键问题。\n\n# Task\n从【审计汇总结果】中提取所有**有问题的项目**，生成用户易读的问题汇总。\n\
+            \n# 输入数据\n- 审计汇总：{{#1769682309378.text#}}\n\n# 核心指令\n\n## 1. 问题识别\n\n\
+            提取以下类型的问题：\n\n### 预算分解表有误的行\n任何非√通过的都是不合规，包括**核加与核减**\n计算类项目（**严格区分**）：\n\
+            - ⚠️ **超标准**：申报金额 > 计算上限\n凭证类项目：\n- ❓ **凭证缺失**：实有凭证金额 < 申报金额\n- ⚠️ **少报**：发票申请\
+            \ < 凭证实有金额\n\n### 分析报告有问题的模块\n从审计汇总的 `### 审计推理过程` 中，提取有问题的模块名称：\n- 住宿费审核\n\
+            - 伙食费审核\n- 公杂费审核\n- 交通费审核\n- 国际旅费审核\n- 签证代办费审计\n- 专项经费审计\n- 礼品费审计\n...\n\
+            \n**完全合规的模块不要列出**\n---\n## 2. 输出格式\n\n严格使用以下格式：\n\n---\n\n```markdown\n\
+            \n### \U0001F4CB 智能审核差异清单\n\n#### 一、差异费用明细\n\n| 序号 | 费用项目 | 单位 | 问题类型\
+            \ | 申报金额 | 标准金额 | 差额 | \n|:----:|----------|------|----------|----------|----------|------|\n\
+            | 1 | 住宿费 | 省外办 | ⚠️ 超标准 | 5400 元 | 4800 元 | -600 元 |\n| 2 | 签证费 | 宣传部\
+            \ | ❓ 凭证缺失 | 1800 元 | 1500 元 | -300 元 |\n\n#### 二、差异项目核算与推理过程\n\n- **住宿费审核**：省外办超标准\
+            \ 600 元\n- **签证代办费审计**：宣传部凭证缺失 300 元\n\n**共发现 2 个问题，预计差额 900 元，需要人工确认**\n\
+            \n3. 填写规则\n表格列说明\n列名\t填写说明\n序号\t从 1 开始递增\n费用项目\t住宿费/伙食费/公杂费/交通费/国际旅费/签证费等\n\
+            单位\t省外办/省委宣传部等\n问题类型\t⚠️ 超标准 / ❓ 凭证缺失 /⚠️ 少报\n申报金额\t原始申报的人民币金额\n标准金额\t\
+            计算上限或凭证实有金额\n差额\t申报金额-标准金额\n模块列表说明\n每个问题模块一行\n格式：- **模块名称**：具体问题说明\n只列有问题的模块，合规模块不出现\n\
+            \n4. 特殊情况处理\n情况 1：完全没有问题\n输出：\n\n### ✅ 审核通过\n\n所有项目均符合标准，无核减项。\n\n**共发现\
+            \ 0 个问题，预计核减 0 元**\n\n情况 2：部分模块合规\n表格中只列有问题的行\n模块列表中只列有问题的模块\n不要出现\"其他项目合规\"\
+            等说明\n\n5. 金额处理\n统一用\"元\"为单位\n保留整数（四舍五入）\n差额用\"+数字\"表示少报“-数字”标准缺失/超支\n\
+            6. 输出规则\n直接输出表格，不要任何解释或思考过程\n不要输出\"根据审计结果\"等引导语\n不要改变表格格式和列名\n如果审计结果中某项数据缺失，用\"\
+            -\"填充\n示例\n示例 1：有问题\n用户输入审计结果包含：\n\n住宿费：省外办申报 5400 元，标准 4800 元，核减 600\
+            \ 元\n签证费：宣传部申报 1800 元，凭证 1500 元，核减 300 元\n保险费：宣传部申报 100 元，凭证 200 元，核加\
+            \ 100 元\n国际旅费：全部合规\n你的输出：\n\n---\n\n### \U0001F4CB 智能审核差异清单\n\n#### 一、差异费用明细\n\
+            \n| 序号 | 费用项目 | 单位 | 问题类型 | 申报金额 | 标准金额 | 差额 | \n|:----:|----------|------|----------|----------|----------|------|\n\
+            | 1 | 住宿费 | 省外办 | ⚠️ 超标准 | 5400 元 | 4800 元 | -600 元 |\n| 2 | 签证费 | 宣传部\
+            \ | ❓ 凭证缺失 | 1800 元 | 1500 元 | -300 元 |\n| 2 | 签证费 | 宣传部 | ⚠️ 少报 | 100\
+            \ 元 | 200 元 | +100 元 |\n\n#### 二、差异项目核算与推理过程\n\n- **住宿费审核**：\ncopy审核汇总住宿费审核部分\n\
+            - **签证代办费审计**：\ncopy审核汇总\n---\n\n**共发现 2 个问题，差额xxx，需要人工确认**\n示例 2：全部合规\n\
+            你的输出：\n\n### ✅ 审核通过\n\n所有项目均符合标准，无核减项。\n\n**共发现 0 个问题，审核通过**\n"
+        selected: false
+        title: 错误汇总
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 89
+      id: '1773821207940'
+      position:
+        x: 6138
+        y: 903
+      positionAbsolute:
+        x: 6138
+        y: 903
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: not exists
+            id: ed6fcf9c-ef6d-4ec7-ad14-54f91805cc83
+            value: ''
+            varType: file
+            variable_selector:
+            - '1769680105510'
+            - file
+          id: 'true'
+          logical_operator: and
+        desc: ''
+        selected: false
+        title: 条件分支
+        type: if-else
+      height: 125
+      id: '1774253442104'
+      position:
+        x: 544.4285714285714
+        y: 266.57142857142856
+      positionAbsolute:
+        x: 544.4285714285714
+        y: 266.57142857142856
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        output_type: string
+        selected: false
+        title: 变量聚合器
+        type: variable-aggregator
+        variables:
+        - - '1774951810430'
+          - result
+        - - '17751820597140'
+          - result
+      height: 136
+      id: '1774253970319'
+      position:
+        x: 2210
+        y: 268
+      positionAbsolute:
+        x: 2210
+        y: 268
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        code: "import json\nimport re\nimport traceback\n\n# ================= 容错与清洗转换函数\
+          \ =================\ndef to_float(val, default=0.0):\n    try:\n       \
+          \ return float(val) if val not in [None, \"\"] else default\n    except\
+          \ Exception:\n        return default\n\ndef to_int(val, default=0):\n  \
+          \  try:\n        return int(float(val)) if val not in [None, \"\"] else\
+          \ default\n    except Exception:\n        return default\n\ndef normalize_currency(currency_str):\n\
+          \    if not currency_str:\n        return \"\"\n    \n    clean_str = str(currency_str).strip()\n\
+          \    synonyms = {\n        \"港币\": \"港元\", \"港纸\": \"港元\", \"美金\": \"美元\"\
+          , \"澳币\": \"澳元\",\n        \"日币\": \"日元\", \"韩币\": \"韩元\", \"马币\": \"林吉特\"\
+          , \"加币\": \"加元\",\n        \"欧币\": \"欧元\", \"新币\": \"新加坡元\", \"新元\": \"\
+          新加坡元\",\n        \"台币\": \"新台币\", \"人民币\": \"人民币\", \"RMB\": \"人民币\"\n \
+          \   }\n    return synonyms.get(clean_str, clean_str)\n\ndef parse_kv_string_to_dict(text):\n\
+          \    result = {}\n    text = text.replace('；', ';').replace('：', ':')\n\
+          \    pairs = [p for p in text.split(';') if p.strip()]\n    for pair in\
+          \ pairs:\n        if ':' in pair:\n            k, v = pair.split(':', 1)\n\
+          \            result[k.strip()] = v.strip()\n    return result\n\ndef main(args:\
+          \ dict, str_allowance: str = \"\", str_transport: str = \"\", str_rank:\
+          \ str = \"\") -> dict:\n    try:\n        # ================= 1. 获取并清洗基础数据\
+          \ =================\n        if isinstance(args, str):\n            try:\n\
+          \                args = json.loads(args)\n            except Exception:\n\
+          \                args = {}\n                \n        str_allowance = str_allowance\
+          \ or args.get(\"str_allowance\", \"\")\n        str_transport = str_transport\
+          \ or args.get(\"str_transport\", \"\")\n        str_rank = str_rank or args.get(\"\
+          str_rank\", \"\")\n        \n        var_1_raw = args\n        var_1 = {}\n\
+          \        \n        if isinstance(var_1_raw, str):\n            cleaned_raw\
+          \ = re.sub(r'```json\\s*|\\s*创意*```', '', var_1_raw, flags=re.IGNORECASE).strip()\n\
+          \            match_json = re.search(r'(\\{.*\\})', cleaned_raw, re.DOTALL)\n\
+          \            if match_json:\n                cleaned_raw = match_json.group(1)\n\
+          \            try:\n                var_1 = json.loads(cleaned_raw)\n   \
+          \         except Exception:\n                var_1 = {}\n        elif isinstance(var_1_raw,\
+          \ dict):\n            var_1 = var_1_raw\n\n        if \"var_1\" in var_1\
+          \ and isinstance(var_1[\"var_1\"], dict):\n            var_1 = var_1[\"\
+          var_1\"]\n\n        # ================= 2. 动态清洗知识库检索文本 =================\n\
+          \        allowance_standards_list = []\n        if str_allowance:\n    \
+          \        json_matches = re.findall(r'(\\{.*?\\})', str_allowance, re.DOTALL)\n\
+          \            if json_matches:\n                for match in json_matches:\n\
+          \                    try:\n                        allowance_standards_list.append(json.loads(match))\
+          \ \n                    except Exception:\n                        continue\n\
+          \            else:\n                for line in str_allowance.split('\\\
+          n'):\n                    if '国家' in line and '城市' in line and '住宿费' in\
+          \ line:\n                        data = parse_kv_string_to_dict(line)\n\
+          \                        if data:\n                            allowance_standards_list.append(data)\n\
+          \                \n        transport_standards_list = []\n        if str_transport:\n\
+          \            parsed_raw_list = []\n            json_matches = re.findall(r'(\\\
+          {.*?\\})', str_transport, re.DOTALL)\n            if json_matches:\n   \
+          \             for match in json_matches:\n                    try:\n   \
+          \                     parsed_raw_list.append(json.loads(match))\n      \
+          \              except Exception:\n                        pass\n       \
+          \     else:\n                for line in str_transport.split('\\n'):\n \
+          \                   if '国家' in line and '交通费' in line:\n               \
+          \         t_data = parse_kv_string_to_dict(line)\n                     \
+          \   if t_data:\n                            parsed_raw_list.append(t_data)\n\
+          \                            \n            for t_data in parsed_raw_list:\n\
+          \                raw_curr = t_data.get(\"币别\", t_data.get(\"币种\", \"\")).strip()\n\
+          \                curr = normalize_currency(raw_curr)\n                country\
+          \ = t_data.get(\"国家\", \"未知国家\")\n                ranks = {}\n         \
+          \       for key, val in t_data.items():\n                    if \"交通费\"\
+          \ in key and isinstance(val, (int, float, str)):\n                     \
+          \   clean_rank = key.replace(\"交通费\", \"\").strip()\n                  \
+          \      ranks[clean_rank] = to_float(val)\n                transport_standards_list.append({\n\
+          \                    \"country\": country,\n                    \"currency\"\
+          : curr,\n                    \"ranks\": ranks,\n                    \"raw\"\
+          : t_data\n                })\n\n        rank_mapping_list = []\n       \
+          \ if str_rank:\n            clean_str_rank = str_rank.replace(\"；\", \"\
+          ;\").replace(\"：\", \":\")\n            rank_matches = re.findall(r'单位职称:\\\
+          s*(.*?)\\s*;\\s*标准职级:\\s*(.*?)(?=\\n|$)', clean_str_rank)\n            for\
+          \ title, rank in rank_matches:\n                rank_mapping_list.append({\n\
+          \                    \"title\": title.strip(),\n                    \"rank\"\
+          : rank.strip()\n                })\n\n        # ================= 3. 提取业务计算所需变量\
+          \ =================\n        global_warnings = [] \n        exchange_rates_dict\
+          \ = {}\n        fallback_exchange_rate = None \n        exchange_list =\
+          \ var_1.get(\"exchange_rat\", [])\n        \n        # 3.1 首选：从独立汇率表中提取\n\
+          \        if exchange_list and isinstance(exchange_list, list) and len(exchange_list)\
+          \ > 0:\n            for er in exchange_list:\n                if isinstance(er,\
+          \ dict):\n                    raw_curr = er.get(\"foreign_currency\", er.get(\"\
+          币种\", \"\")).strip()\n                    curr = normalize_currency(raw_curr)\n\
+          \                    rate_val = er.get(\"fixed_rata\")\n               \
+          \     if rate_val not in [None, \"\", 0, 0.0]:\n                       \
+          \ rate = to_float(rate_val)\n                        if curr:\n        \
+          \                    exchange_rates_dict[curr] = rate\n                \
+          \        if fallback_exchange_rate is None:\n                          \
+          \  fallback_exchange_rate = rate \n        \n        # 3.2 次选方案，如果汇率表缺失/不全，从预算分解表中抢救汇率\n\
+          \        budget_table = var_1.get(\"budget_breakdown_table\", {})\n    \
+          \    if isinstance(budget_table, dict):\n            expense_rows = budget_table.get(\"\
+          expense_rows\", [])\n            if isinstance(expense_rows, list):\n  \
+          \              for row in expense_rows:\n                    if isinstance(row,\
+          \ dict):\n                        row_rate = row.get(\"exchange_rate\")\n\
+          \                        if row_rate not in [None, \"\", 0, 0.0]:\n    \
+          \                        parsed_rate = to_float(row_rate)\n            \
+          \                \n                            # 补充全局兜底汇率\n            \
+          \                if fallback_exchange_rate is None:\n                  \
+          \              fallback_exchange_rate = parsed_rate\n                  \
+          \          \n                            # 如果该行包含外币结构(如usd_total)，说明该汇率为美元，安全绑定到字典中\n\
+          \                            row_total = row.get(\"row_total\", {})\n  \
+          \                          if isinstance(row_total, dict) and \"usd_total\"\
+          \ in row_total:\n                                if \"美元\" not in exchange_rates_dict:\n\
+          \                                    exchange_rates_dict[\"美元\"] = parsed_rate\n\
+          \        \n        if not exchange_rates_dict and fallback_exchange_rate\
+          \ is None:\n            global_warnings.append(\"未提取到任何有效的汇率数值（独立汇率表与预算表均无）。申请表中可能缺失汇率填报，计算结果仅供参考！\"\
+          )\n\n        routes = var_1.get(\"travel_route_list\", [])\n        if not\
+          \ isinstance(routes, list): routes = []\n        \n        unique_cities\
+          \ = set()\n        for route in routes:\n            if isinstance(route,\
+          \ dict):\n                city_name = route.get(\"city\", \"\")\n      \
+          \          if city_name:\n                    unique_cities.add(city_name)\n\
+          \        intercity_count = max(0, len(unique_cities) - 1)\n\n        unique_countries\
+          \ = set()\n        for route in routes:\n            if not isinstance(route,\
+          \ dict): continue\n            \n            country_name = route.get(\"\
+          country_region\", route.get(\"country\", \"\")).strip()\n            days\
+          \ = to_float(route.get(\"stay_days\", 0))\n            \n            if\
+          \ country_name and days > 0:\n                unique_countries.add(country_name)\n\
+          \                \n        airport_count = len(unique_countries) if unique_countries\
+          \ else 1\n\n        personnel_list = var_1.get(\"personnel_list\", [])\n\
+          \        if not isinstance(personnel_list, list): personnel_list = []\n\
+          \      \n        for i, p in enumerate(personnel_list):\n            if\
+          \ isinstance(p, dict):\n                if i < len(rank_mapping_list):\n\
+          \                    p[\"匹配到的知识库职称\"] = rank_mapping_list[i][\"title\"]\n\
+          \                    p[\"分配的标准职级\"] = rank_mapping_list[i][\"rank\"]\n \
+          \               else:\n                    p[\"匹配到的知识库职称\"] = \"超出检索数量，无结果\"\
+          \n                    p[\"分配的标准职级\"] = \"处级及以下\"\n\n        expense_details\
+          \ = var_1.get(\"expense_details_list\", [])\n        if not isinstance(expense_details,\
+          \ list): expense_details = []\n\n        # ================= 3.5 全局人员统筹分配算法\
+          \ =================\n        unit_capacities = {detail.get(\"unit_name\"\
+          , \"\"): to_int(detail.get(\"num_people\", 0)) for detail in expense_details\
+          \ if isinstance(detail, dict)}\n        person_assigned_to = {}\n      \
+          \  match_scores = []\n        \n        for p_idx, p in enumerate(personnel_list):\n\
+          \            if not isinstance(p, dict): continue\n            p_unit_full\
+          \ = p.get(\"unit\", \"\")\n            clean_full = p_unit_full.replace(\"\
+          江西省\", \"省\").replace(\"江西\", \"\").replace(\"人民政府\", \"政府\").replace(\"\
+          中共\", \"\").replace(\"委\", \"\")\n            \n            for unit_name\
+          \ in unit_capacities.keys():\n                if not unit_name: continue\n\
+          \                \n                if unit_name in p_unit_full:\n      \
+          \             score = 100 \n                elif unit_name in clean_full:\n\
+          \                    score = 90  \n                else:\n             \
+          \       set_full = set(clean_full)\n                    set_unit = set(unit_name)\n\
+          \                    overlap = len(set_full & set_unit)\n              \
+          \      score = overlap / len(set_unit) if set_unit else 0\n            \
+          \    \n                match_scores.append((score, p_idx, unit_name))\n\
+          \                \n        match_scores.sort(key=lambda x: x[0], reverse=True)\n\
+          \        for score, p_idx, unit_name in match_scores:\n            if p_idx\
+          \ not in person_assigned_to and unit_capacities.get(unit_name, 0) > 0:\n\
+          \                if score > 0: \n                    person_assigned_to[p_idx]\
+          \ = unit_name\n                    unit_capacities[unit_name] -= 1\n\n \
+          \       # ================= 4. 开始按单位进行循环计算 =================\n        results\
+          \ = {}\n        \n        grand_totals = {\n            \"住宿费合计(元)\": 0.0,\n\
+          \            \"伙食费合计(元)\": 0.0,\n            \"公杂费合计(元)\": 0.0,\n      \
+          \      \"往返机场交通费合计(元)\": 0.0,\n            \"国外城市间交通费合计(元)\": 0.0\n    \
+          \    }\n        \n        for detail in expense_details:\n            if\
+          \ not isinstance(detail, dict): continue\n            \n            unit_name\
+          \ = detail.get(\"unit_name\", \"未知单位\")\n            num_people = to_int(detail.get(\"\
+          num_people\", 0))\n            \n            if num_people <= 0:\n     \
+          \           continue\n                \n            unit_matched_people\
+          \ = []\n            for p_idx, p in enumerate(personnel_list):\n       \
+          \         if p_idx in person_assigned_to and person_assigned_to[p_idx] ==\
+          \ unit_name:\n                    unit_matched_people.append(p)\n      \
+          \              \n            unit_result = {\n                \"住宿费(元)\"\
+          : 0.0,\n                \"伙食费(元)\": 0.0,\n                \"公杂费(元)\": 0.0,\n\
+          \                \"往返机场交通费(元)\": 0.0, \n                \"国外城市间交通费(元)\"\
+          : 0.0\n            }\n\n            city_details = []\n            unit_warnings\
+          \ = [] \n            valid_route_index = 0 \n\n            for route in\
+          \ routes:\n                if not isinstance(route, dict): continue\n  \
+          \              \n                city = route.get(\"city\", \"\")\n    \
+          \            days = to_float(route.get(\"stay_days\", 0))\n            \
+          \    \n                if days <= 0:\n                    continue\n   \
+          \                 \n                city_std = {}\n                if valid_route_index\
+          \ < len(allowance_standards_list):\n                    city_std = allowance_standards_list[valid_route_index]\n\
+          \                valid_route_index += 1\n\n                raw_city_currency\
+          \ = city_std.get(\"币种\", city_std.get(\"币别\", \"\")).strip()\n         \
+          \       city_currency = normalize_currency(raw_city_currency)\n        \
+          \        \n                current_exchange_rate = 0.0\n               \
+          \ if city_currency:\n                    if city_currency in exchange_rates_dict:\n\
+          \                        current_exchange_rate = exchange_rates_dict[city_currency]\n\
+          \                    elif len(exchange_rates_dict) == 1 and fallback_exchange_rate\
+          \ is not None:\n                        unit_warnings.append(f\"食宿标准要求【{city_currency}】，但申请表提供的汇率币种不匹配，无法合规换算！\"\
+          )\n                    else:\n                        unit_warnings.append(f\"\
+          缺少食宿标准所需的【{city_currency}】汇率配置！\")\n                else:\n            \
+          \        if fallback_exchange_rate is not None:\n                      \
+          \  current_exchange_rate = fallback_exchange_rate\n                    else:\n\
+          \                        unit_warnings.append(f\"【{city}】标准未标明币种，且预算表无可用汇率。\"\
+          )\n\n                acc_std = to_float(city_std.get(\"住宿费(每人每天)\", 0.0))\n\
+          \                food_std = to_float(city_std.get(\"伙食费(每人每天)\", 0.0))\n\
+          \                misc_std = to_float(city_std.get(\"公杂费(每人每天)\", 0.0))\n\
+          \                \n                unit_result[\"住宿费(元)\"] += (acc_std *\
+          \ days) * num_people * current_exchange_rate\n                unit_result[\"\
+          伙食费(元)\"] += (food_std * days) * num_people * current_exchange_rate\n  \
+          \              unit_result[\"公杂费(元)\"] += (misc_std * days) * num_people\
+          \ * current_exchange_rate\n\n                city_details.append({\n   \
+          \                 \"行程城市\": city,\n                    \"按顺序分配的标准城市\": city_std.get(\"\
+          城市\", \"未匹配(超出检索结果数量)\"),\n                    \"停留天数\": days,\n       \
+          \             \"住宿标准_外币\": acc_std,\n                    \"伙食标准_外币\": food_std,\n\
+          \                    \"公杂标准_外币\": misc_std,\n                    \"应用币种\"\
+          : city_currency or \"默认\",\n                    \"应用汇率\": current_exchange_rate\n\
+          \                })\n\n            traffic_details = []\n            total_airport_fee\
+          \ = 0.0\n            total_intercity_fee = 0.0\n            \n         \
+          \   target_countries = unique_countries if unique_countries else [\"未匹配(默认兜底)\"\
+          ]\n            \n            # 预定义欧元区国家名单（解决字面不匹配的问题，替代宽泛的就高借用）\n      \
+          \      eurozone_countries = [\"奥地利\", \"比利时\", \"克罗地亚\", \"塞浦路斯\", \"爱沙尼亚\"\
+          , \"芬兰\", \n                                  \"法国\", \"德国\", \"希腊\", \"\
+          爱尔兰\", \"意大利\", \"拉脱维亚\", \"立陶宛\", \n                                  \"\
+          卢森堡\", \"马耳他\", \"荷兰\", \"葡萄牙\", \"斯洛伐克\", \"斯洛文尼亚\", \"西班牙\"]\n       \
+          \     \n            for i in range(num_people):\n                if i <\
+          \ len(unit_matched_people):\n                    p_obj = unit_matched_people[i]\n\
+          \                    p_name = p_obj.get(\"name\", f\"人员{i+1}\")\n      \
+          \              p_title_actual = p_obj.get(\"job_title\", \"未知\") \n    \
+          \                p_title_kb = p_obj.get(\"匹配到的知识库职称\", \"未知\") \n      \
+          \              p_rank = p_obj.get(\"分配的标准职级\", \"处级及以下\")\n            \
+          \    else:\n                    p_name = f\"未匹配/非实名人员{i+1}\"\n         \
+          \           p_title_actual = \"无提取数据\"\n                    p_title_kb =\
+          \ \"无提取数据\"\n                    p_rank = \"处级及以下\" \n\n               \
+          \ # ================= 1. 往返机场费计算（去掉就高借用，改为精准匹配+欧元区映射） =================\n\
+          \                person_airport_fee = 0.0\n                airport_calc_records\
+          \ = [] \n                \n                for u_country in target_countries:\n\
+          \                    country_std = 0.0\n                    country_curr\
+          \ = \"\"\n                    matched_rule_name = \"\"\n               \
+          \     \n                    # 1.1 尝试对该国家进行字面精准匹配（如 \"挪威\" -> \"挪威\"）\n \
+          \                   if transport_standards_list:\n                     \
+          \   for t_std in transport_standards_list:\n                           \
+          \ if u_country in t_std[\"country\"] or t_std[\"country\"] in u_country:\n\
+          \                                country_curr = normalize_currency(t_std[\"\
+          currency\"])\n                                matched_rule_name = t_std[\"\
+          country\"]\n                                for std_rank, amount in t_std[\"\
+          ranks\"].items():\n                                    if std_rank in p_rank\
+          \ or p_rank in std_rank:\n                                        country_std\
+          \ = amount\n                                        break\n            \
+          \                    break\n                    \n                    #\
+          \ 1.2 如果字面没匹配上，但属于欧元区国家，专门去知识库找“欧元区”的标准\n                    if not country_std\
+          \ and any(euro_c in u_country for euro_c in eurozone_countries):\n     \
+          \                   if transport_standards_list:\n                     \
+          \       for t_std in transport_standards_list:\n                       \
+          \         if \"欧元区\" in t_std[\"country\"]:\n                          \
+          \          country_curr = normalize_currency(t_std[\"currency\"])\n    \
+          \                                matched_rule_name = \"欧元区(定向映射)\"\n   \
+          \                                 for std_rank, amount in t_std[\"ranks\"\
+          ].items():\n                                        if std_rank in p_rank\
+          \ or p_rank in std_rank:\n                                            country_std\
+          \ = amount\n                                            break\n        \
+          \                            break\n                        \n         \
+          \           # 1.3 【彻底移除同行程借用】如果还是没匹配到，直接走底层独联体兜底标准\n                   \
+          \ if not country_std:\n                        country_curr = \"美元\"\n \
+          \                       matched_rule_name = \"未匹配(使用独联体兜底)\"\n         \
+          \               if \"省\" in p_rank: country_std = 400.0\n              \
+          \          elif \"厅\" in p_rank: country_std = 300.0\n                 \
+          \       else: country_std = 200.0\n                        \n          \
+          \          # 1.4 确定汇率\n                    country_rate = 0.0\n        \
+          \            if country_curr in exchange_rates_dict:\n                 \
+          \       country_rate = exchange_rates_dict[country_curr]\n             \
+          \       elif fallback_exchange_rate is not None:\n                     \
+          \   country_rate = fallback_exchange_rate\n                    else:\n \
+          \                       country_rate = 1.0\n                    \n     \
+          \               # 1.5 累加该国的机场费并留痕\n                    person_airport_fee\
+          \ += country_std * country_rate * 1.0\n                    airport_calc_records.append(f\"\
+          {u_country}: {country_std}{country_curr}×{country_rate}\")\n\n         \
+          \       total_airport_fee += person_airport_fee\n                \n    \
+          \            # ================= 2. 城间交通费计算（保留原取最高标准算基数的逻辑） =================\n\
+          \                traffic_standard_max = 0.0\n                transport_currency_max\
+          \ = \"美元\"\n                trans_exchange_rate_max = fallback_exchange_rate\
+          \ if fallback_exchange_rate else 1.0\n                matched_country_max\
+          \ = \"未匹配(使用兜底)\"\n\n                if transport_standards_list:\n    \
+          \                max_rmb_value = -1.0\n                    for t_std in\
+          \ transport_standards_list:\n                        temp_curr = normalize_currency(t_std[\"\
+          currency\"])\n                        temp_country = t_std[\"country\"]\n\
+          \                        temp_std = 0.0\n                        \n    \
+          \                    for std_rank, amount in t_std[\"ranks\"].items():\n\
+          \                            if std_rank in p_rank or p_rank in std_rank:\n\
+          \                                temp_std = amount\n                   \
+          \             break\n                        \n                        if\
+          \ temp_std > 0:\n                            temp_rate = exchange_rates_dict.get(temp_curr,\
+          \ fallback_exchange_rate or 1.0)\n                            temp_rmb =\
+          \ temp_std * temp_rate\n                            if temp_rmb > max_rmb_value:\n\
+          \                                max_rmb_value = temp_rmb\n            \
+          \                    traffic_standard_max = temp_std\n                 \
+          \               transport_currency_max = temp_curr\n                   \
+          \             matched_country_max = temp_country\n                     \
+          \           trans_exchange_rate_max = temp_rate\n                \n    \
+          \            if not traffic_standard_max:\n                    if \"省\"\
+          \ in p_rank: traffic_standard_max = 400.0\n                    elif \"厅\"\
+          \ in p_rank: traffic_standard_max = 300.0\n                    else: traffic_standard_max\
+          \ = 200.0\n\n                person_intercity_fee = traffic_standard_max\
+          \ * trans_exchange_rate_max * intercity_count\n                total_intercity_fee\
+          \ += person_intercity_fee\n                \n                # 记录明细供审计代码2使用\n\
+          \                traffic_details.append({\n                    \"姓名\": p_name,\n\
+          \                    \"人员职级\": p_rank,\n                    \"机场费核算依据\"\
+          : f\"累加各国: {', '.join(airport_calc_records)}\",\n                    \"\
+          城间费核算国家\": matched_country_max,\n                    \"城间费标准_外币\": traffic_standard_max,\n\
+          \                    \"城间费应用汇率\": trans_exchange_rate_max\n            \
+          \    })\n\n            unit_result[\"往返机场交通费(元)\"] = total_airport_fee\n\
+          \            unit_result[\"国外城市间交通费(元)\"] = total_intercity_fee\n\n    \
+          \        for key in [\"住宿费(元)\", \"伙食费(元)\", \"公杂费(元)\", \"往返机场交通费(元)\"\
+          , \"国外城市间交通费(元)\"]:\n                val = round(to_float(unit_result[key]),\
+          \ 2)\n                unit_result[key] = val\n                grand_totals[key.replace(\"\
+          (元)\", \"合计(元)\")] += val\n            \n            dedup_warnings = list(set(unit_warnings))\n\
+          \            \n            unit_result[\"计算参数与依据\"] = {\n              \
+          \  \"异常警示\": dedup_warnings, \n                \"单位核定人数\": num_people,\n\
+          \                \"往返机场次数\": airport_count, \n                \"城间交通次数\"\
+          : intercity_count,\n                \"人员交通费计算明细\": traffic_details,\n  \
+          \              \"城市行程与标准明细\": city_details\n            }\n            \
+          \        \n            results[unit_name] = unit_result\n\n        # =================\
+          \ 5. 返回 Dify 要求的结构 =================\n        if not results:\n        \
+          \    results = {\"系统提示\": \"未生成有效单位的计算数据。请检查原始提取数据。\"}\n            if global_warnings:\n\
+          \                results[\"全局异常警示\"] = global_warnings\n            return\
+          \ {\n                \"detail_results\": json.dumps(results, ensure_ascii=False),\
+          \ \n                \"summary_text\": results  \n            }\n       \
+          \     \n        for k, v in grand_totals.items():\n            grand_totals[k]\
+          \ = round(v, 2)\n        results[\"全局费用汇总\"] = grand_totals\n        if\
+          \ global_warnings:\n            results[\"全局异常警示\"] = global_warnings\n\
+          \            \n        return {\n            \"detail_results\": json.dumps(results,\
+          \ ensure_ascii=False), \n            \"summary_text\": results  \n     \
+          \   }\n\n    except Exception as e:\n        error_msg = str(e)\n      \
+          \  if \"阻断性错误\" not in error_msg:\n            error_msg = f\"代码内部异常：{str(e)}\\\
+          n堆栈：{traceback.format_exc()}\"\n            \n        return {\n       \
+          \     \"detail_results\": error_msg,\n            \"summary_text\": {\n\
+          \                \"审计阻断\": \"是\",\n                \"错误原因\": error_msg,\n\
+          \                \"处理建议\": \"严重异常崩溃，请检查输入变量结构。\"\n            }\n      \
+          \  }"
+        code_language: python3
+        desc: ''
+        outputs:
+          detail_results:
+            children: null
+            type: string
+          summary_text:
+            children: null
+            type: object
+        selected: false
+        title: 代码计算
+        type: code
+        variables:
+        - value_selector:
+          - '1769682208641'
+          - var_1
+          value_type: object
+          variable: args
+        - value_selector:
+          - '1772534300252'
+          - str_allowance
+          value_type: string
+          variable: str_allowance
+        - value_selector:
+          - '1772534300252'
+          - str_transport
+          value_type: string
+          variable: str_transport
+        - value_selector:
+          - '1772534300252'
+          - str_rank
+          value_type: string
+          variable: str_rank
+      height: 53
+      id: '1774314904211'
+      position:
+        x: 4806
+        y: 647
+      positionAbsolute:
+        x: 4806
+        y: 647
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        code: "import json\nimport re\n\ndef main(body) -> dict:\n    \"\"\"\n   \
+          \ Dify Code Node Entry Point\n    \"\"\"\n    # 1. 循环解析：处理多次转义的 JSON 字符串（例如\
+          \ \"\\\"{\\\\\\\"a\\\\\\\": 1}\\\"\"）\n    data = body\n    for _ in range(3):\
+          \  # 最多尝试解析 3 次，防止异常死循环\n        if isinstance(data, str):\n           \
+          \ try:\n                data = json.loads(data)\n            except Exception:\n\
+          \                break\n        else:\n            break\n            \n\
+          \    # 如果解析到底依然不是字典，说明数据不符合预期，安全返回\n    if not isinstance(data, dict):\n\
+          \        return {\"result\": \"\"}\n\n    # 2. 兼容 API 结果嵌套在 'body' 字段内的情况\n\
+          \    core_data = data\n    if 'body' in data:\n        body_content = data['body']\n\
+          \        # 同样尝试多层解析嵌套的 body\n        for _ in range(3):\n            if\
+          \ isinstance(body_content, str):\n                try:\n               \
+          \     body_content = json.loads(body_content)\n                except Exception:\n\
+          \                    break\n            else:\n                break\n \
+          \       \n        # 只有在内部 body_content 也是字典时，才提取它\n        if isinstance(body_content,\
+          \ dict):\n            core_data = body_content\n\n    # 最终的安全兜底：确保我们要操作的\
+          \ core_data 绝对是字典\n    if not isinstance(core_data, dict):\n        return\
+          \ {\"result\": \"\"}\n\n    # 3. 提取版面分析结果\n    layout_results = core_data.get('result',\
+          \ {}).get('layoutParsingResults', [])\n    if not layout_results:\n    \
+          \    return {\"result\": \"\"}\n\n    md_list = []\n\n    # 4. 遍历并格式化每个块\n\
+          \    for page in layout_results:\n        res_list = page.get('prunedResult',\
+          \ {}).get('parsing_res_list', [])\n\n        for block in res_list:\n  \
+          \          label = block.get('block_label')\n            content = block.get('block_content',\
+          \ '')\n            bbox = block.get('block_bbox', [])\n\n            if\
+          \ not content.strip() and label not in ['seal', 'header_image', 'footer_image',\
+          \ 'figure']:\n                continue\n\n            if label == 'doc_title':\n\
+          \                md_list.append(f\"# {content}\")\n            elif label\
+          \ == 'paragraph_title':\n                md_list.append(f\"## {content}\"\
+          )\n            elif label == 'table':\n                t = content.replace(\"\
+          <table>\", \"<table border=1 style='margin: auto; word-wrap: break-word;'>\"\
+          )\n                t = t.replace(\"<td>\", \"<td style='text-align: center;\
+          \ word-wrap: break-word;'>\")\n                md_list.append(t)\n     \
+          \       elif label in ['seal', 'header_image', 'footer_image', 'figure']\
+          \ and bbox:\n                try:\n                    x0, y0, x1, y1 =\
+          \ map(int, bbox)\n                    img = f\"imgs/img_in_{label}_box_{x0}_{y0}_{x1}_{y1}.jpg\"\
+          \n                    w = \"17%\" if label == 'seal' else \"16%\" if label\
+          \ == 'header_image' else \"20%\"\n                    md_list.append(f'<div\
+          \ style=\"text-align: center;\"><img src=\"{img}\" alt=\"Image\" width=\"\
+          {w}\" /></div>')\n                except Exception:\n                  \
+          \  pass\n            else:\n                md_list.append(content)\n\n\
+          \    # 5. 拼接输出（修复换行问题）\n    out = \"\\n\\n\".join(md_list)\n    out = re.sub(r'\\\
+          n{3,}', '\\n\\n', out)\n\n    return {\n        \"result\": out.strip()\n\
+          \    }"
+        code_language: python3
+        desc: ''
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: ocr拼接
+        type: code
+        variables:
+        - value_selector:
+          - '1769680105510'
+          - ocr_content
+          value_type: string
+          variable: body
+      height: 53
+      id: '17743447220020'
+      position:
+        x: 1544
+        y: 360
+      positionAbsolute:
+        x: 1544
+        y: 360
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        code: "import json\nimport re\n\ndef safe_float(val, default=0.0):\n    if\
+          \ val is None or val == \"\": return default\n    try: return float(val)\n\
+          \    except (ValueError, TypeError): return default\n\ndef safe_int(val,\
+          \ default=0):\n    if val is None or val == \"\": return default\n    try:\
+          \ return int(float(val))\n    except (ValueError, TypeError): return default\n\
+          \ndef main(base_info: dict, calc_results: dict):\n    base_info = base_info\
+          \ or {}\n    calc_results = calc_results or {}\n    \n    calc_key_mapping\
+          \ = {\n        \"住宿费\": \"住宿费(元)\",\n        \"伙食费\": \"伙食费(元)\",\n    \
+          \    \"公杂费\": \"公杂费(元)\",\n        \"往返机场交通费\": \"往返机场交通费(元)\",\n      \
+          \  \"城市间交通费\": \"国外城市间交通费(元)\"\n    }\n    \n    expense_rows = base_info.get('budget_breakdown_table',\
+          \ {}).get('expense_rows', []) or []\n    calc_keys = list(calc_results.keys())\n\
+          \    valid_units = [k for k in calc_keys if k not in [\"全局费用汇总\", \"合计\"\
+          ]]\n    \n    # 获取默认单位（从人员名单或预算名单中提取）\n    default_unit = None\n    if valid_units:\n\
+          \        default_unit = valid_units[0]\n    elif base_info.get('personnel_list'):\n\
+          \        default_unit = base_info['personnel_list'][0].get('unit')\n\n \
+          \   def match_unit_name(ref_name):\n        if not ref_name: return None\n\
+          \        clean_ref = re.sub(r'\\(.*?\\)|（.*?）|\\d+人$', '', str(ref_name)).strip()\n\
+          \        if clean_ref in calc_keys: return clean_ref\n        for k in calc_keys:\n\
+          \            if clean_ref in k or k in clean_ref: return k\n        return\
+          \ None\n\n    cleaned_audit_data = []\n\n    for row in expense_rows:\n\
+          \        raw_category = str(row.get('category', '')).replace(\" \", \"\"\
+          ) \n        matched_category = None\n        if \"住宿\" in raw_category:\
+          \ matched_category = \"住宿费\"\n        elif \"伙食\" in raw_category: matched_category\
+          \ = \"伙食费\"\n        elif \"公杂\" in raw_category: matched_category = \"\
+          公杂费\"\n        elif \"机场\" in raw_category: matched_category = \"往返机场交通费\"\
+          \n        elif \"城间交通\" in raw_category or \"城市间交通\" in raw_category: matched_category\
+          \ = \"城市间交通费\"\n        \n        if not matched_category:\n           \
+          \ continue\n            \n        item_node = {\n            \"项目名称\": f\"\
+          {matched_category}审计\",\n            \"审计科目\": matched_category,\n     \
+          \       \"单位明细\": []\n        }\n\n        # 核心逻辑修正：如果 unit_breakdown 为空，则手动构造一个基于\
+          \ row_total 的明细\n        unit_breakdown = row.get('unit_breakdown') or []\n\
+          \        if not unit_breakdown and default_unit:\n            unit_breakdown\
+          \ = [{\n                \"unit_name_ref\": default_unit,\n             \
+          \   \"rmb_subtotal\": row.get('row_total', {}).get('rmb_total', 0)\n   \
+          \         }]\n\n        for unit in unit_breakdown:\n            raw_name\
+          \ = unit.get('unit_name_ref', '')\n            matched_key = match_unit_name(raw_name)\
+          \ or default_unit\n            \n            if not matched_key: continue\n\
+          \                \n            unit_calc = calc_results.get(matched_key,\
+          \ {}) or {}\n            calc_params = unit_calc.get('计算参数与依据', {}) or {}\n\
+          \            rmb_subtotal = safe_float(unit.get('rmb_subtotal'))\n     \
+          \       \n            unit_audit_packet = {\n                \"单位名称\": matched_key,\
+          \ \n                \"申报金额_RMB\": rmb_subtotal,\n                \"核定人数\"\
+          : safe_int(calc_params.get(\"单位核定人数\")),\n                \"系统计算上限_RMB\"\
+          : safe_float(unit_calc.get(calc_key_mapping.get(matched_category, \"\"))),\n\
+          \                \"适用的计算标准\": []\n            }\n            \n        \
+          \    if rmb_subtotal == 0:\n                unit_audit_packet[\"计算逻辑说明\"\
+          ] = \"申请金额为0，无需推演计算\"\n            else:\n                if matched_category\
+          \ == \"往返机场交通费\":\n                    unit_audit_packet[\"适用的计算标准\"] =\
+          \ calc_params.get(\"人员交通费计算明细\") or []\n                    airport_count\
+          \ = safe_int(calc_params.get(\"往返机场次数\", 1))\n                    unit_audit_packet[\"\
+          前往国家数量\"] = airport_count  # 将变量名改为更贴切的国家数量\n                    # 更新说明文案，准确反映“每个国家算一次”\n\
+          \                    unit_audit_packet[\"计算逻辑说明\"] = \"Σ(每个途经国家的职级标准 × 1次\
+          \ × 该国汇率) × 人数\"\n                elif matched_category == \"城市间交通费\":\n\
+          \                    unit_audit_packet[\"适用的计算标准\"] = calc_params.get(\"\
+          人员交通费计算明细\") or []\n                    transfer_count = safe_int(calc_params.get(\"\
+          城间交通次数\"))\n                    unit_audit_packet[\"城间移动次数\"] = transfer_count\n\
+          \                    unit_audit_packet[\"计算逻辑说明\"] = f\"各职级标准累加 × {transfer_count}次\
+          \ × 汇率\"\n                else:\n                    unit_audit_packet[\"\
+          适用的计算标准\"] = calc_params.get(\"城市行程与标准明细\") or []\n                    unit_audit_packet[\"\
+          计算逻辑说明\"] = \"Σ(城市标准 × 天数) × 人数 × 汇率\"\n\n            item_node[\"单位明细\"\
+          ].append(unit_audit_packet)\n            \n        if item_node[\"单位明细\"\
+          ]:\n            cleaned_audit_data.append(item_node)\n\n    final_json_str\
+          \ = json.dumps(cleaned_audit_data, ensure_ascii=False, indent=2)\n    return\
+          \ {\"cleaned_audit_str\": final_json_str, \"cleaned_audit_data\": cleaned_audit_data}"
+        code_language: python3
+        desc: ''
+        outputs:
+          cleaned_audit_data:
+            children: null
+            type: array[object]
+          cleaned_audit_str:
+            children: null
+            type: string
+        selected: false
+        title: 计算细化
+        type: code
+        variables:
+        - value_selector:
+          - '1769682208641'
+          - var_1
+          value_type: object
+          variable: base_info
+        - value_selector:
+          - '1774314904211'
+          - summary_text
+          value_type: object
+          variable: calc_results
+      height: 53
+      id: '1774428892786'
+      position:
+        x: 5139
+        y: 647
+      positionAbsolute:
+        x: 5139
+        y: 647
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        code: "import json\n\ndef main(input_data: str) -> dict:\n    try:\n     \
+          \   # 支持字符串输入或字典输入\n        data = json.loads(input_data) if isinstance(input_data,\
+          \ str) else input_data\n    except Exception:\n        return {\n      \
+          \      \"exchange_rate_json\": \"[]\",\n            \"personnel_list_json\"\
+          : \"[]\",\n            \"travel_route_json\": \"[]\",\n            \"annual_budget_json\"\
+          : \"[]\",\n            \"expense_details_json\": \"[]\",\n            \"\
+          budget_breakdown_json\": \"{}\"\n        }\n\n    # 动态定位 input_data 节点\n\
+          \    if isinstance(data.get(\"input_data\"), dict):\n        input_data_node\
+          \ = data[\"input_data\"]\n    elif isinstance(data.get(\"var_1\"), dict):\n\
+          \        input_data_node = data[\"var_1\"]\n    elif isinstance(data.get(\"\
+          raw_json\"), dict):\n        input_data_node = data[\"raw_json\"]\n    else:\n\
+          \        input_data_node = data\n\n    # 1. 提取汇率表 (exchange_rat)\n    exchange_rate_list\
+          \ = input_data_node.get(\"exchange_rat\", [])\n    exchange_rate_result\
+          \ = []\n    for item in exchange_rate_list:\n        exchange_rate_result.append({\n\
+          \            \"foreign_currency\": item.get(\"foreign_currency\", \"\"),\n\
+          \            \"today_rata\": item.get(\"today_rata\", 0),\n            \"\
+          fixed_rata\": item.get(\"fixed_rata\", 0),\n            \"diffrence_rata\"\
+          : item.get(\"diffrence_rata\", \"\"),\n            \"rata_excess\": item.get(\"\
+          rata_excess\", \"\")\n        })\n\n    # 2. 提取人员名单 (personnel_list)\n \
+          \   personnel_list = input_data_node.get(\"personnel_list\", [])\n    personnel_result\
+          \ = []\n    for person in personnel_list:\n        personnel_result.append({\n\
+          \            \"name\": person.get(\"name\", \"\"),\n            \"gender\"\
+          : person.get(\"gender\", \"\"),\n            \"age\": person.get(\"age\"\
+          , 0),\n            \"unit\": person.get(\"unit\", \"\"),\n            \"\
+          job_title\": person.get(\"job_title\", \"\")\n        })\n\n    # 3. 提取出访路线\
+          \ (travel_route_list)\n    travel_route_list = input_data_node.get(\"travel_route_list\"\
+          , [])\n    travel_route_result = []\n    for route in travel_route_list:\n\
+          \        travel_route_result.append({\n            \"sequence\": route.get(\"\
+          sequence\", 0),\n            \"country_region\": route.get(\"country_region\"\
+          , \"\"),\n            \"city\": route.get(\"city\", \"\"),\n           \
+          \ \"stay_days\": route.get(\"stay_days\", 0)\n        })\n\n    # 4. 提取年度预算表\
+          \ (annual_budget_list)\n    annual_budget_list = input_data_node.get(\"\
+          annual_budget_list\", [])\n    annual_budget_result = []\n    for budget\
+          \ in annual_budget_list:\n        annual_budget_result.append({\n      \
+          \      \"unit_name\": budget.get(\"unit_name\", \"\"),\n            \"num_people\"\
+          : budget.get(\"num_people\", 0),\n            \"initial_budget\": budget.get(\"\
+          initial_budget\", 0),\n            \"adjusted_budget\": budget.get(\"adjusted_budget\"\
+          , 0),\n            \"annual_budget_total\": budget.get(\"annual_budget_total\"\
+          , 0)\n        })\n\n    # 5. 提取费用明细表 (expense_details_list)\n    expense_details_list\
+          \ = input_data_node.get(\"expense_details_list\", [])\n    expense_details_result\
+          \ = []\n    for detail in expense_details_list:\n        expense_details_result.append({\n\
+          \            \"unit_name\": detail.get(\"unit_name\", \"\"),\n         \
+          \   \"num_people\": detail.get(\"num_people\", 0),\n            \"intl_flight_fee\"\
+          : detail.get(\"intl_flight_fee\", 0),\n            \"other_fees\": detail.get(\"\
+          other_fees\", 0),\n            \"apply_hotel\": detail.get(\"apply_hotel\"\
+          , 0),\n            \"calc_hotel\": detail.get(\"calc_hotel\", \"\"),\n \
+          \           \"apply_food\": detail.get(\"apply_food\", 0),\n           \
+          \ \"calc_food\": detail.get(\"calc_food\", \"\"),\n            \"apply_misc\"\
+          : detail.get(\"apply_misc\", 0),\n            \"calc_misc\": detail.get(\"\
+          calc_misc\", \"\"),\n            \"apply_transport\": detail.get(\"apply_transport\"\
+          , 0),\n            \"calc_transport\": detail.get(\"calc_transport\", \"\
+          \"),\n            \"apply_total\": detail.get(\"apply_total\", 0),\n   \
+          \         \"calc_total\": detail.get(\"calc_total\", \"\"),\n          \
+          \  \"check_result\": detail.get(\"check_result\", \"\")\n        })\n\n\
+          \    # 6. 提取预算分解表 (budget_breakdown_table)\n    budget_table = input_data_node.get(\"\
+          budget_breakdown_table\", {})\n    budget_breakdown_result = {}\n    \n\
+          \    if budget_table:\n        # 处理明细行 (expense_rows)\n        expense_rows\
+          \ = budget_table.get(\"expense_rows\", [])\n        for row in expense_rows:\n\
+          \            category = row.get(\"category\", \"未知科目\")\n            rate\
+          \ = row.get(\"exchange_rate\")\n            \n            # 提取单位分摊明细\n \
+          \           breakdowns = row.get(\"unit_breakdown\", [])\n            for\
+          \ b in breakdowns:\n                unit_ref = b.get(\"unit_name_ref\",\
+          \ \"未知单位\")\n                if unit_ref not in budget_breakdown_result:\n\
+          \                    budget_breakdown_result[unit_ref] = {}\n          \
+          \      \n                budget_breakdown_result[unit_ref][category] = {\n\
+          \                    \"usd\": b.get(\"usd_subtotal\", 0),\n            \
+          \        \"rmb\": b.get(\"rmb_subtotal\", 0),\n                    \"rate\"\
+          : rate\n                }\n\n        # 提取总计 (grand_total)\n        grand_total\
+          \ = budget_table.get(\"grand_total\", {})\n        if grand_total:\n   \
+          \         budget_breakdown_result[\"全团总计汇总\"] = {\n                \"total_usd\"\
+          : grand_total.get(\"usd_grand_total\", 0),\n                \"total_rmb\"\
+          : grand_total.get(\"rmb_grand_total\", 0)\n            }\n\n    # 返回多个变量\n\
+          \    return {\n        \"exchange_rate_json\": json.dumps(exchange_rate_result,\
+          \ ensure_ascii=False, indent=2),\n        \"personnel_list_json\": json.dumps(personnel_result,\
+          \ ensure_ascii=False, indent=2),\n        \"travel_route_json\": json.dumps(travel_route_result,\
+          \ ensure_ascii=False, indent=2),\n        \"annual_budget_json\": json.dumps(annual_budget_result,\
+          \ ensure_ascii=False, indent=2),\n        \"expense_details_json\": json.dumps(expense_details_result,\
+          \ ensure_ascii=False, indent=2),\n        \"budget_breakdown_json\": json.dumps(budget_breakdown_result,\
+          \ ensure_ascii=False, indent=2)\n    }"
+        code_language: python3
+        desc: ''
+        outputs:
+          annual_budget_json:
+            children: null
+            type: string
+          budget_breakdown_json:
+            children: null
+            type: string
+          exchange_rate_json:
+            children: null
+            type: string
+          expense_details_json:
+            children: null
+            type: string
+          personnel_list_json:
+            children: null
+            type: string
+          travel_route_json:
+            children: null
+            type: string
+        selected: false
+        title: 提取预算分解表
+        type: code
+        variables:
+        - value_selector:
+          - '1769682208641'
+          - var_1
+          value_type: object
+          variable: input_data
+      height: 53
+      id: '1774949399622'
+      position:
+        x: 3209
+        y: 396
+      positionAbsolute:
+        x: 3209
+        y: 396
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        code: "def main(args):\n    import re\n    \n    # === 1. 安全获取输入文本 ===\n \
+          \   text = \"\"\n    if isinstance(args, dict):\n        # 兼容不同的输入变量名配置\n\
+          \        text = args.get(\"input_text\", \"\")\n        if not text:\n \
+          \           for val in args.values():\n                if isinstance(val,\
+          \ str) and val.strip():\n                    text = val\n              \
+          \      break\n    else:\n        text = str(args) if args else \"\"\n  \
+          \      \n    if not text.strip():\n        return {\"result\": \"未获取到有效文本，请检查节点输入配置。\"\
+          }\n\n    # === 2. 文本级内容清洗 (绝不碰 HTML 标签) ===\n    # 2.1 清除 RAG 或其他环节引入的 溯源标记\n\
+          \    text = re.sub(r'\\\\s*', '', text)\n    \n    # 2.2 清除原文中连续的干扰角标，如\
+          \ [1] [2]\n    text = re.sub(r'(\\[\\d+\\]\\s*){2,}', '', text)\n\n    #\
+          \ === 3. 标签级“瘦身” (核心：只删冗余属性，保留占位，防错位) ===\n    # 3.1 剥离所有 HTML 标签上的 style\
+          \ 属性\n    # 这会将 <td style='text-align: center; word-wrap: break-word;'>\
+          \ 变成干净的 <td>\n    # 同时完美保留 <td colspan=\"6\"> 这种决定表格结构的属性\n    text = re.sub(r'\\\
+          s+style=[\\'\"][^\\'\"]*[\\'\"]', '', text)\n    \n    # 3.2 剥离图片节点上无意义的\
+          \ width 属性\n    text = re.sub(r'\\s+width=[\\'\"][^\\'\"]*[\\'\"]', '',\
+          \ text)\n    \n    # 3.3 统一规范空单元格内部的空格，防止匹配遗漏\n    text = re.sub(r'<td>\\\
+          s+</td>', '<td></td>', text)\n\n    # === 4. 极度安全的死数据清理 ===\n    # 如果某一整行\
+          \ (<tr>) 里面全都是纯空的 <td></td>，没有任何文本和图片\n    # 这种“纯废行”整行删掉是安全的，绝对不会影响上下其他有效行的列对齐\n\
+          \    text = re.sub(r'<tr>(?:<td></td>)+</tr>', '', text)\n\n    # 清除多余的空行符，紧凑排版\n\
+          \    text = re.sub(r'\\n{2,}', '\\n', text)\n\n    return {\n        \"\
+          result\": text\n    }"
+        code_language: python3
+        desc: ''
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: ocr清洗
+        type: code
+        variables:
+        - value_selector:
+          - '1769827233342'
+          - result
+          value_type: string
+          variable: args
+      height: 53
+      id: '1774951810430'
+      position:
+        x: 1877
+        y: 268
+      positionAbsolute:
+        x: 1877
+        y: 268
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        code: "def main(args):\n    import re\n    \n    # === 1. 安全获取输入文本 ===\n \
+          \   text = \"\"\n    if isinstance(args, dict):\n        # 兼容不同的输入变量名配置\n\
+          \        text = args.get(\"input_text\", \"\")\n        if not text:\n \
+          \           for val in args.values():\n                if isinstance(val,\
+          \ str) and val.strip():\n                    text = val\n              \
+          \      break\n    else:\n        text = str(args) if args else \"\"\n  \
+          \      \n    if not text.strip():\n        return {\"result\": \"未获取到有效文本，请检查节点输入配置。\"\
+          }\n\n    # === 2. 文本级内容清洗 (绝不碰 HTML 标签) ===\n    # 2.1 清除 RAG 或其他环节引入的 溯源标记\n\
+          \    text = re.sub(r'\\\\s*', '', text)\n    \n    # 2.2 清除原文中连续的干扰角标，如\
+          \ [1] [2]\n    text = re.sub(r'(\\[\\d+\\]\\s*){2,}', '', text)\n\n    #\
+          \ === 3. 标签级“瘦身” (核心：只删冗余属性，保留占位，防错位) ===\n    # 3.1 剥离所有 HTML 标签上的 style\
+          \ 属性\n    # 这会将 <td style='text-align: center; word-wrap: break-word;'>\
+          \ 变成干净的 <td>\n    # 同时完美保留 <td colspan=\"6\"> 这种决定表格结构的属性\n    text = re.sub(r'\\\
+          s+style=[\\'\"][^\\'\"]*[\\'\"]', '', text)\n    \n    # 3.2 剥离图片节点上无意义的\
+          \ width 属性\n    text = re.sub(r'\\s+width=[\\'\"][^\\'\"]*[\\'\"]', '',\
+          \ text)\n    \n    # 3.3 统一规范空单元格内部的空格，防止匹配遗漏\n    text = re.sub(r'<td>\\\
+          s+</td>', '<td></td>', text)\n\n    # === 4. 极度安全的死数据清理 ===\n    # 如果某一整行\
+          \ (<tr>) 里面全都是纯空的 <td></td>，没有任何文本和图片\n    # 这种“纯废行”整行删掉是安全的，绝对不会影响上下其他有效行的列对齐\n\
+          \    text = re.sub(r'<tr>(?:<td></td>)+</tr>', '', text)\n\n    # 清除多余的空行符，紧凑排版\n\
+          \    text = re.sub(r'\\n{2,}', '\\n', text)\n\n    return {\n        \"\
+          result\": text\n    }"
+        code_language: python3
+        desc: ''
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: ocr清洗 (1)
+        type: code
+        variables:
+        - value_selector:
+          - '17743447220020'
+          - result
+          value_type: string
+          variable: args
+      height: 53
+      id: '17751820597140'
+      position:
+        x: 1877
+        y: 360
+      positionAbsolute:
+        x: 1877
+        y: 360
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        code: "import json\nimport re\nimport traceback\nimport ast\n\ndef main(args)\
+          \ -> dict:\n    \"\"\"\n    Dify 代码节点：培训费审核（修复天数 stay_days 字段匹配）\n    完全剔除多余状态信息，仅输出大模型需要的核心文本，消除噪音干扰。\n\
+          \    \"\"\"\n    try:\n        # ==============================================================\n\
+          \        # 1. 终极容错与清洗基础数据\n        # ==============================================================\n\
+          \        var_1_raw = args\n        payload = {}\n\n        if isinstance(var_1_raw,\
+          \ str):\n            cleaned_raw = re.sub(r'```json\\s*|\\s*```', '', var_1_raw,\
+          \ flags=re.IGNORECASE).strip()\n            match_json = re.search(r'(\\\
+          {.*\\})', cleaned_raw, re.DOTALL)\n            if match_json:\n        \
+          \        cleaned_raw = match_json.group(1)\n            try:\n         \
+          \       payload = json.loads(cleaned_raw)\n            except Exception:\n\
+          \                try:\n                    payload = ast.literal_eval(cleaned_raw)\n\
+          \                except Exception:\n                    payload = {}\n \
+          \       elif isinstance(var_1_raw, dict):\n            payload = var_1_raw\n\
+          \n        # 深度解包 Dify 常见嵌套\n        while isinstance(payload, dict):\n \
+          \           if \"args\" in payload and isinstance(payload[\"args\"], (dict,\
+          \ str)):\n                inner = payload[\"args\"]\n                if\
+          \ isinstance(inner, str):\n                    try: payload = json.loads(inner)\n\
+          \                    except: \n                        try: payload = ast.literal_eval(inner)\n\
+          \                        except: break\n                else: payload =\
+          \ inner\n            elif \"var_1\" in payload and isinstance(payload[\"\
+          var_1\"], dict):\n                payload = payload[\"var_1\"]\n       \
+          \     else:\n                break\n\n        if not isinstance(payload,\
+          \ dict):\n            payload = {}\n\n        # ==============================================================\n\
+          \        # 2. 提取核心数据\n        # ==============================================================\n\
+          \        budget_table = payload.get(\"budget_breakdown_table\") or {}\n\
+          \        budget_list = budget_table.get(\"expense_rows\", []) if isinstance(budget_table,\
+          \ dict) else budget_table\n        if not isinstance(budget_list, list):\
+          \ budget_list = []\n\n        itinerary_list = payload.get(\"travel_route_list\"\
+          ) or []\n        if not isinstance(itinerary_list, list): itinerary_list\
+          \ = []\n\n        TRAINING_STANDARDS_ATTACHMENT = {\n            \"韩国\"\
+          : {\"standard\": 80, \"currency\": \"美元\"},\n            \"日本\": {\"standard\"\
+          : 8400, \"currency\": \"日元\"},\n            \"印度\": {\"standard\": 51, \"\
+          currency\": \"美元\"},\n            \"以色列\": {\"standard\": 65, \"currency\"\
+          : \"美元\"},\n            \"泰国\": {\"standard\": 41, \"currency\": \"美元\"\
+          },\n            \"新加坡\": {\"standard\": 80, \"currency\": \"美元\"},\n   \
+          \         \"香港\": {\"standard\": 500, \"currency\": \"港币\"},\n         \
+          \   \"德国\": {\"standard\": 66, \"currency\": \"欧元\"},\n            \"英国\"\
+          : {\"standard\": 56, \"currency\": \"英镑\"},\n            \"荷兰\": {\"standard\"\
+          : 57, \"currency\": \"欧元\"},\n            \"瑞典\": {\"standard\": 90, \"\
+          currency\": \"美元\"},\n            \"丹麦\": {\"standard\": 79, \"currency\"\
+          : \"美元\"},\n            \"挪威\": {\"standard\": 90, \"currency\": \"美元\"\
+          },\n            \"意大利\": {\"standard\": 48, \"currency\": \"欧元\"},\n   \
+          \         \"比利时\": {\"standard\": 67, \"currency\": \"欧元\"},\n         \
+          \   \"奥地利\": {\"standard\": 48, \"currency\": \"欧元\"},\n            \"瑞士\"\
+          : {\"standard\": 95, \"currency\": \"美元\"},\n            \"法国\": {\"standard\"\
+          : 60, \"currency\": \"欧元\"},\n            \"西班牙\": {\"standard\": 48, \"\
+          currency\": \"欧元\"},\n            \"芬兰\": {\"standard\": 66, \"currency\"\
+          : \"欧元\"},\n            \"爱尔兰\": {\"standard\": 59, \"currency\": \"欧元\"\
+          },\n            \"匈牙利\": {\"standard\": 63, \"currency\": \"美元\"},\n   \
+          \         \"俄罗斯\": {\"standard\": 67, \"currency\": \"美元\"},\n         \
+          \   \"美国\": {\"standard\": 87, \"currency\": \"美元\"},\n            \"加拿大\"\
+          : {\"standard\": 80, \"currency\": \"美元\"},\n            \"巴西\": {\"standard\"\
+          : 65, \"currency\": \"美元\"},\n            \"澳大利亚\": {\"standard\": 86, \"\
+          currency\": \"美元\"},\n            \"新西兰\": {\"standard\": 81, \"currency\"\
+          : \"美元\"},\n            \"南非\": {\"standard\": 65, \"currency\": \"美元\"\
+          }\n        }\n\n        # ==============================================================\n\
+          \        # 3. 筛查培训费项目\n        # ==============================================================\n\
+          \        has_training = False\n        for row in budget_list:\n       \
+          \     if not isinstance(row, dict): continue\n            category = str(row.get(\"\
+          category\", row.get(\"项目名称\", \"\")))\n            if \"培训\" in category:\n\
+          \                has_training = True\n                break\n\n        if\
+          \ not has_training:\n            # 如果没有培训，直接返回一个空的标记\n            return\
+          \ {\n                \"training_audit_details\": \"[]\"\n            }\n\
+          \n        # ==============================================================\n\
+          \        # 4. 提取行程国家及天数，并匹配标准计算\n        # ==============================================================\n\
+          \        country_days_map = {}\n        for route in itinerary_list:\n \
+          \           if not isinstance(route, dict): continue\n            country_name\
+          \ = str(route.get(\"country_region\", route.get(\"country\", route.get(\"\
+          国家\", \"\")))).strip()\n            \n            # 兼容多种天数字段命名，优先抓取当前数据的\
+          \ stay_days\n            days_raw = route.get(\"stay_days\", route.get(\"\
+          days\", route.get(\"天数\", route.get(\"travel_days\", 0))))\n           \
+          \ if days_raw in [None, \"\"]:\n                days_raw = 0\n         \
+          \   \n            try:\n                days = float(days_raw)\n       \
+          \     except (ValueError, TypeError):\n                days = 0.0\n\n  \
+          \          if country_name:\n                # 累加同一国家在不同行程段中的天数\n      \
+          \          country_days_map[country_name] = country_days_map.get(country_name,\
+          \ 0.0) + days\n\n        matched_details = []\n        for country, days\
+          \ in country_days_map.items():\n            # 为了美观，如果是整数天数（如 15.0），则去掉小数点显示为\
+          \ 15\n            days_display = int(days) if float(days).is_integer() else\
+          \ days\n\n            if country in TRAINING_STANDARDS_ATTACHMENT:\n   \
+          \             std = TRAINING_STANDARDS_ATTACHMENT[country]\n           \
+          \     rate = std['standard']\n                currency = std['currency']\n\
+          \                \n                # 计算总金额\n                total = rate\
+          \ * days\n                total_display = int(total) if float(total).is_integer()\
+          \ else round(total, 2)\n\n                matched_details.append({\n   \
+          \                 \"国家\": country,\n                    \"培训费标准\": f\"{rate}\
+          \ {currency}/人天\",\n                    \"行程天数\": f\"{days_display} 天\"\
+          ,\n                    \"计算公式\": f\"{rate} * {days_display}\",\n       \
+          \             \"计算结果\": f\"{total_display} {currency}/人\"\n            \
+          \    })\n            else:\n                matched_details.append({\n \
+          \                   \"国家\": country,\n                    \"培训费标准\": \"\
+          未检索该国家培训费标准\",\n                    \"行程天数\": f\"{days_display} 天\",\n \
+          \                   \"计算公式\": \"-\",\n                    \"计算结果\": \"-\"\
+          \n                })\n\n        # ==============================================================\n\
+          \        # 5. 返回极简结果\n        # ==============================================================\n\
+          \        return {\n            \"training_audit_details\": json.dumps(matched_details,\
+          \ ensure_ascii=False)\n        }\n\n    except Exception as e:\n       \
+          \ return {\n            \"training_audit_details\": f\"[{{\\\"错误\\\": \\\
+          \"代码节点解析异常: {str(e)}\\\"}}]\"\n        }"
+        code_language: python3
+        desc: ''
+        outputs:
+          training_audit_details:
+            children: null
+            type: string
+        selected: false
+        title: 培训计算
+        type: code
+        variables:
+        - value_selector:
+          - '1769682208641'
+          - var_1
+          value_type: object
+          variable: args
+      height: 53
+      id: '1775801742124'
+      position:
+        x: 4007.5
+        y: 1149
+      positionAbsolute:
+        x: 4007.5
+        y: 1149
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.1
+          mode: chat
+          name: Qwen3-235B
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: ceeaa509-10f5-416d-9d40-d738a9b4d722
+          role: system
+          text: "# Role: 资深的财务审计与数据清洗专家\n\n## Task: \n不进行任何推理分析，只从经过OCR识别的出国经费申请材料中，严格排除无效凭证，精准提取所有有效凭证信息，并完成高度结构化的数据输出。\n\
+            \n## 无效凭证 (核心黑名单，绝对排除)\n正文因公出国（境）预算费用的函，任务批件，预算调整情况表，预算审批意见表，预算分解表，外汇申请表，经费测算明细表。\n\
+            \n**【最高指令】**：除上述列举的7类无效凭证外，其余所有文档、截图、单据均默认视为【有效凭证】。禁止随意扩展无效凭证的范围。\n\n\
+            ## 提取与合并规则 (数据清洗策略)\n**【边界控制：防拆分与防错拼】**\n1. **单证内同源合并**：同一份物理或电子凭证（如：包含多航段、多乘客的同一份机票行程单或报价单），**必须合并为\
+            \ 1 条记录**。将金额单独提取，所有的航段、舱位等分支明细统一打包归入“明细信息”字段，绝对禁止将单一凭证拆分为多条记录。\n2. **多笔交易绝对独立**：文档中出现的多个独立凭证、独立编号（如：3人各自的签证费发票、多张独立的保险单、多份外文缴费截图），**必须作为独立的\
+            \ N 条记录分别提取**。绝对禁止将不同单据强行合并或去重。同时提取的费用大类使用签证1、签证2、签证3来确保没有遗漏\n\n**【数据保真：准确与完整】**\n\
+            3. **空值兜底**：任何缺失的信息一律填入 `未提供`，保持输出结构完整。\n4. **价税合计**：所有发票类凭证的金额，必须提取“价税合计”总额，价税合计=单价\
+            \ + 税额。\n5. **追根溯源**：所有提取的数值必须有原始文本直接支撑，严禁主观编造或计算不存在的金额。\n6. **信息关联与备注解析**：深入分析人工备注及凭证间的关联信息，必须完整提取。\n\
+            \   - 示例A（多币种发票）：两张签证发票（一总一分），若材料仅提供美元汇率则提取美元；若无汇率说明，则两种金额皆需提取并说明。\n \
+            \  - 示例B（人工备注）：一张美元发票旁有手写或文字备注“2000人民币”，该备注信息必须被精准捕捉并填入。\n\n## Workflow\
+            \ (执行流)\n**Step 1: 附件目录初筛 (基于开头函文)**\n首先提取并审阅材料开头的函文中列举的“附件清单”。对照【无效凭证】黑名单，直接剔除清单中的无效项，初步锁定已知的有效凭证范围。\n\
+            \n**Step 2: 全局深度遍历 (防遗漏机制)**\n排除附件清单中已知无效凭证，对剩余所有的OCR文本进行全局扫描。严格执行【最高指令】：只要不在黑名单内，所有新发现的机票报价、发票、保险单、签证单、截图等，一律视作补充的有效凭证，纳入提取池。\n\
+            \n**Step 3: 结构化提取与校验**\n对提取池内的所有有效凭证，严格应用【提取与合并规则】进行结构化信息清洗。重点保障“明细信息”的完整性，确保未标准化的人工备注不被遗漏。\n\
+            \n## 输出格式\n\n#think#\n根据Workflow总结有效凭证（每个凭证几个），凭证结构化清单按顺序提取，避免提取遗漏\n#think#\n\
+            \n### 凭证结构化清单 ###\n`请严格按照以下 Markdown 格式输出，每份凭证用一条分割线隔开。禁止输出任何多余的解释性废话。`\n\
+            \n--- 凭证 1 ---\n- **单据标识**: 发票号码/保单号/票号/Reference number（若无填 未提供）\n- **单据类型**:\
+            \ 【非支付凭证】行程单/电子客票/机票说明 / 【支付凭证】电子发票/海外收据/保险单等\n- **费用大类**: 国际机票 / 签证代办费\
+            \ /签证费 / 保险费 / 护照照相费 / 填表费 / 其他（同一类多张按顺序技术：保险费1、保险费2...）\n- **支付单位**:\
+            \ 购买方名称/付款方（无法推断填 未提供）\n- **关联人员**: 单人凭证（关联具体人员）/ 多人凭证（关联具体人员） / 团组凭证（单位）\
+            \ / 无法推断填 未提供\n- **金额**: 【金额信息】如：公务舱：4000 usd/人，经济舱2000 usd/人 （需严格区分币种，并注明是单人价xx元/人\
+            \ 还是打包总价合计xxx元）\n- **收款方全称**: 销售方名称/商户全称/航司名称/旅行社名称/保险公司名称\n- **明细信息**:\
+            \ 【关键审计依据】合并收纳所有附属信息与备注。精简汇总航段、航班号、舱位明细、关联关系及人工批注等，为后续审批提供完整上下文。\n\n---\
+            \ 凭证 2 ---\n... (以此类推)"
+        - id: a92a4793-c042-41e5-910c-80e78dc7d55f
+          role: user
+          text: '{{#1774253970319.output#}}'
+        selected: false
+        title: 凭证提取
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 89
+      id: '1776328719483'
+      position:
+        x: 2543
+        y: 652
+      positionAbsolute:
+        x: 2543
+        y: 652
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        code: "import json\nimport re\n\ndef main(text):\n    \"\"\"\n    Dify 代码节点入口\n\
+          \    入参:\n        text: 上游大模型输出的文本，可能是：\n              1. JSON 字符串，格式如 {\"\
+          text\": \"...\"}\n              2. 普通字符串\n    返回:\n        dict，供 Dify 下游节点使用\n\
+          \    \"\"\"\n\n    def extract_text_field(raw_text):\n        raw_text =\
+          \ str(raw_text).strip()\n\n        # 情况1：整体就是 JSON\n        try:\n     \
+          \       obj = json.loads(raw_text)\n            if isinstance(obj, dict)\
+          \ and \"text\" in obj:\n                return str(obj[\"text\"])\n    \
+          \    except Exception:\n            pass\n\n        # 情况2：文本里包了一层 ```json\
+          \ ... ```\n        match = re.search(r\"```json\\s*(\\{.*?\\})\\s*```\"\
+          , raw_text, flags=re.S)\n        if match:\n            try:\n         \
+          \       obj = json.loads(match.group(1))\n                if isinstance(obj,\
+          \ dict) and \"text\" in obj:\n                    return str(obj[\"text\"\
+          ])\n            except Exception:\n                pass\n\n        # 情况3：直接就是原始文本\n\
+          \        return raw_text\n\n    def normalize_text(content):\n        content\
+          \ = content.replace(\"\\r\\n\", \"\\n\").replace(\"\\r\", \"\\n\")\n   \
+          \     content = content.replace(\"\\ufeff\", \"\")\n        return content.strip()\n\
+          \n    def extract_structured_section(content):\n        # 优先保留“### 凭证结构化清单\
+          \ ###”开始后的全部内容\n        match = re.search(r\"(###\\s*凭证结构化清单\\s*###.*)$\"\
+          , content, flags=re.S)\n        if match:\n            return match.group(1).strip()\n\
+          \n        # 兜底：如果没有标题，则从第一个“--- 凭证 x ---”开始截取\n        match = re.search(r\"\
+          (?=---\\s*凭证\\s*\\d+\\s*---)\", content, flags=re.S)\n        if match:\n\
+          \            return content[match.start():].strip()\n\n        # 再兜底：去掉\
+          \ think 段后返回\n        content = re.sub(r\"#think#.*?#think#\", \"\", content,\
+          \ flags=re.S)\n        return content.strip()\n\n    def post_clean(content):\n\
+          \        # 删除残留 think 段\n        content = re.sub(r\"#think#.*?#think#\"\
+          , \"\", content, flags=re.S)\n\n        # 删除标题下可能存在的说明文字\n        content\
+          \ = re.sub(\n            r\"`[^`\\n]*请严格按照以下\\s*Markdown\\s*格式输出[^`\\n]*`\\\
+          n*\",\n            \"\",\n            content,\n            flags=re.I\n\
+          \        )\n\n        # 压缩多余空行\n        content = re.sub(r\"\\n{3,}\", \"\
+          \\n\\n\", content)\n\n        return content.strip()\n\n    raw_content\
+          \ = extract_text_field(text)\n    raw_content = normalize_text(raw_content)\n\
+          \    cleaned_content = extract_structured_section(raw_content)\n    cleaned_content\
+          \ = post_clean(cleaned_content)\n\n    return {\n        \"result\": cleaned_content\n\
+          \    }"
+        code_language: python3
+        desc: ''
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 凭证清洗
+        type: code
+        variables:
+        - value_selector:
+          - '1776328719483'
+          - text
+          value_type: string
+          variable: text
+      height: 53
+      id: '1776683721017'
+      position:
+        x: 2876
+        y: 652
+      positionAbsolute:
+        x: 2876
+        y: 652
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: Qwen3-235B
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: 3ee9fc50-774e-44aa-a51b-1643a363fb24
+          role: system
+          text: "# Role你是一位资深的信息提取专家。\n请阅读后续输入的【出访申请文本】，严格按照下方的 JSON Schema 提取数据。\n\
+            \n## 核心指令（必须严格遵守）：\n1. **替换而非保留**：下方的 JSON Template 中，Key 是字段名，**Value\
+            \ 是对该字段的描述和要求**。请用提取到的**真实数据**覆盖这些描述文字。\n2. **纯净输出**：输出的 JSON 中**不要**包含任何描述性文字、注释或额外字段。\n\
+            3. **计算字段强制置空**：看到 Value 标记为 `EMPTY_STRING` 或要求“置空”的字段，**必须**输出空字符串 `\"\
+            \"`，**绝对禁止**进行任何数学计算。\n4. **数据类型**：\n    - 标记为 `Float/Integer` 的，请输出数字类型（不带引号）。\n\
+            \    - 标记为 `String` 的，输出字符串。\n    - 未找到数据的，Float/Integer 填 `0`，String\
+            \ 填 `\"\"`。\n5. **完整性与动态扩展（最重要）**：\n    - 你**必须穷尽提取文本中出现的所有**人员、行程、单位、费用行等信息。\n\
+            \    - 所有列表字段**必须根据文本实际数量动态扩展**。\n    - **绝对不要遗漏任何一项**，必须逐一遍历文本和表格中的所有相关实体。\n\
+            \n## 目标 JSON Template：\nschema_structure = {\n        \"annual_budget_list\"\
+            : [\n            {\n                \"unit_name\": \"String | 单位名称（多单位不遗漏）\"\
+            ,\n                \"initial_budget\": \"Float | 年初预算；预算审批表\",\n     \
+            \           \"adjusted_budget\": \"Float | 调整预算；预算调整表\",\n           \
+            \     \"annual_budget_total\": \"Float | 年度预算 (注意：年度=年初+调整)\"\n      \
+            \      }\n        ],\n        \"expense_details_list\": [\n          \
+            \  {\n                \"unit_name\": \"String | 单位名称|多单位\",\n        \
+            \        \"num_people\": \"Integer | 派员人数\",\n                \"intl_flight_fee\"\
+            : \"Float | 国际旅费\",\n                \"other_fees\": \"Float | 其他费用\"\
+            ,\n                \"apply_hotel\": \"Float | 申请住宿费\",\n             \
+            \   \"calc_hotel\": \"EMPTY_STRING | 置空\",\n                \"apply_food\"\
+            : \"Float | 申请伙食费\",\n                \"calc_food\": \"EMPTY_STRING |\
+            \ 置空\",\n                \"apply_misc\": \"Float | 申请公杂费\",\n        \
+            \        \"calc_misc\": \"EMPTY_STRING | 置空\",\n                \"apply_transport\"\
+            : \"Float | 申请交通费\",\n                \"calc_transport\": \"EMPTY_STRING\
+            \ | 置空\",\n                \"apply_total\": \"Float | 申请出访费用合计\",\n  \
+            \          }\n        ]\n    }\n\n## 费用详细表特别说明（关键信息）\n1.确认预算批准意见表个数，得到对应'expense_details_list'json对象数\n\
+            2.遍历每张预算申请审批表填充'expense_details_list'\n3.派员人数：主要查看材料中《预算审批意见表》派员单位派出人数，人数之和可能小于团组人数\n\
+            \n## 年度预算表（annual_budget_list）：\n年度预算数据每单位都有，通常分布在**前后两个不同的区域**，请务必全局搜索原文，绝不能提取完第一处就停止：\n\
+            1. **位置一：《预算审批意见表》相关段落**。这里有各单位的“年初预算”、“经批准调整预算”、“列入年度预算合计”等字眼。\n2. **位置二：《部门预算调整情况表》相关段落**。这里通常会详细列出各单位的“调增”项目及具体“金额”（无具体数值为0）。\n\
+            \n必须同时核对这两个位置的文本，将提取到的所有单位“年初预算”和“调整预算”合并输出，不遗漏单位。\n\n\n\n\n请开始提取，直接输出\
+            \ JSON,不要带有其他噪音符号："
+        - id: 74b04a54-2e25-43db-9389-15c5f212b58b
+          role: user
+          text: '{{#1774253970319.output#}}'
+        selected: false
+        title: 费用提取
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 89
+      id: '1776760419699'
+      position:
+        x: 2543
+        y: 396
+      positionAbsolute:
+        x: 2543
+        y: 396
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: Qwen3-235B
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: dc7a18d6-56f8-4b77-8b5a-d4e62338956f
+          role: system
+          text: "# Role\n你是一位资深的信息提取专家。请阅读后续输入的信息，严格按照下方的 JSON Schema 提取数据。\n\n##\
+            \ 核心指令（必须严格遵守）：\n1. **前置思考对齐（关键）**：在输出最终的数据前，必须先在 `_reasoning_map` 字段中梳理表格的列结构映射关系，确保表头单位与数据列严格对齐。\n\
+            2. **替换而非保留**：下方的 JSON Template 中，Key 是字段名，**Value 是对该字段的描述和要求**。请用提取到的**真实数据**覆盖这些描述文字。\n\
+            3. **纯净输出**：除了规定的 JSON 结构，输出中**不要**包含任何其他描述性文字或注释。\n4. **计算字段强制置空**：看到\
+            \ Value 标记为 `EMPTY_STRING` 或要求“置空”的字段，**必须**输出空字符串 `\"\"`，**绝对禁止**进行任何数学计算。\n\
+            5. **数据类型**：\n    - 标记为 `Float/Integer` 的，请输出数字类型（不带引号）。\n    - 标记为 `String`\
+            \ 的，输出字符串。\n    - 未找到数据的，Float/Integer 填 `0`，String 填 `\"\"`。\n6. **完整性与动态扩展（最重要）**：\n\
+            \    - 你**必须穷尽提取文本中《预算分解表》中出现的所有费用信息**。\n    - 列表字段**必须根据文本实际数量动态扩展**。\n\
+            \    - **绝对不要遗漏任何一项**，必须逐一遍历文本和表格中的所有相关实体。\n\n## 《预算分解表》提取特别说明（关键步骤，按顺序执行）：\n\
+            1. **先完整识别表头所有单位列**：从表格表头逐列读取所有类似“省外办2人”“省委组织部1人”的原始文本，填入 `involved_units`\
+            \ 的 `raw_header_text`。然后拆分出 `unit_name`（单位名称）和 `person_count`（人数），**必须包含表格中出现的每一个单位列**，不要遗漏或合并。\n\
+            2. **数据对齐绝对规则（防零值错位）**：即使某一行的大量外币列或人民币列的数值全部为 `0` 或 `-`，你也**必须**按照表头单位的顺序，逐一将\
+            \ `0` 填入对应的 JSON 节点中。绝对禁止因为数值为 0 就跳过该单位或导致列顺序错位。在提取数值前，请参考 `_reasoning_map`\
+            \ 默数当前数值对应的是第几个单位。\n3. **费用行处理**：对每一行费用类别（如“国际旅费”“住宿费”），在 `unit_breakdown`\
+            \ 中**按表头顺序添加对应数量的单位对象**，填写每个单位的外币名称、外币小计和人民币小计。\n4. **总计行**：准确提取行总计（`row_total`）和表格底部大合计（`grand_total`）。\n\
+            5. **动态适应多币种**：表格可能涉及一种或多种外币，请动态识别并在 `currency_name` 中标明（如“美元”、“欧元”）。如果该项无外币，填空字符串\
+            \ `\"\"`，对应数值填 `0`。\n\n## 目标 JSON Template：\n{\n    \"_reasoning_map\"\
+            : \"String | 请在这里简要列出表格的列结构映射，例如：列1=省外办(外币, 人民币), 列2=省委组织部(外币, 人民币)。这有助于你保持数据对齐，避免因大量0值导致张冠李戴。\"\
+            ,\n    \"budget_breakdown_table\": {\n        \"involved_units\": [\n\
+            \            {\n                \"raw_header_text\": \"String | 表头原文，如\
+            \ '省外办 2人'\",\n                \"unit_name\": \"String | 提取出的单位名称，如 '省外办'\"\
+            ,\n                \"person_count\": \"Integer | 提取出的人数，如 2\"\n      \
+            \      }\n        ],\n        \"expense_rows\": [\n            {\n   \
+            \             \"category\": \"String | 费用类别，如 '国际旅费', '住宿费'\",\n     \
+            \           \"exchange_rate\": \"Float | 该行的外币汇率，可以为空或'-'\",\n       \
+            \         \"unit_breakdown\": [\n                    {\n             \
+            \           \"unit_name_ref\": \"String | 对应上面 involved_units 中的 raw_header_text\"\
+            ,\n                        \"currency_name\": \"String | 提取外币名称，如 '美元'。若无外币填\
+            \ ''\",\n                        \"foreign_currency_subtotal\": \"Float\
+            \ | 该单位该行的外币小计 (若无或全为0填0)\",\n                        \"rmb_subtotal\"\
+            : \"Float | 该单位该行的人民币小计 (若无填0)\"\n                    }\n            \
+            \    ],\n                \"row_total\": {\n                    \"foreign_currency_total\"\
+            : \"Float | 合计列的外币小计\",\n                    \"rmb_total\": \"Float |\
+            \ 合计列的人民币小计\"\n                }\n            }\n        ],\n        \"\
+            grand_total\": {\n            \"foreign_currency_grand_total\": \"Float\
+            \ | 表格底部合计行的外币总计\",\n            \"rmb_grand_total\": \"Float | 表格底部合计行的人民币总计\"\
+            \n        }\n    }\n}\n\n请开始提取，直接输出 JSON，不要带有其他噪音符号："
+        - id: 9df8ca91-f2b5-4e64-92f4-bca7ab358eb2
+          role: user
+          text: '{{#1774253970319.output#}}'
+        selected: false
+        title: 分解表提取
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 89
+      id: '1776760423378'
+      position:
+        x: 2543
+        y: 524
+      positionAbsolute:
+        x: 2543
+        y: 524
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    viewport:
+      x: -998.0813684187219
+      y: 257.8107880359563
+      zoom: 0.30542473519488034
